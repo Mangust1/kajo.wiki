@@ -114,7 +114,7 @@ History itself is stored at `~/.config/kajo/clipboard/` (`index.json` + `files/`
 - `remote` *(optional)* — a fallback snapshot URL for when you're away from home (e.g. a CDN-hosted copy). If `remoteToken` is set it's sent in the `remoteHeader` header (default `X-Kajo-Token`).
 - Either `local` or `remote` alone is enough to activate the tab.
 
-The expected payload is produced by the companion health container (see the author's `rpi/lumo-health` service) — any endpoint returning the same JSON shape works.
+Any endpoint returning the expected JSON shape works (the author runs a small companion health container on a Raspberry Pi; the tab renders CPU, temperature, disk, and per-service status).
 
 ## Not config files, but related
 
