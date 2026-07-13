@@ -1,0 +1,39 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Mangust1/kajo/master/assets/kajo-banner.png" alt="Kajo" width="560">
+</p>
+
+**Kajo** (Finnish: *glow*) is a Noctalia-inspired drop-down control center for macOS: one translucent, Gruvbox-themed window with everything on tabs, summoned pre-switched to whichever tab you ask for via `kajo://` URLs or a built-in menu-bar icon.
+
+> ⚠️ **100% vibe-coded — use at your own risk.** Built almost entirely by AI pair-programming (Claude Code). It's a personal tool, not a polished product. Read the code before you run it.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Mangust1/kajo/master/assets/kajo-screenshots.png" alt="Kajo tabs" width="840">
+</p>
+
+## At a glance
+
+- **14 tabs** — 9 work for anyone out of the box, 5 optional ones expect your own backend (UniFi, Home Assistant, a Pi health endpoint, VPN clients, a local LLM server). Unconfigured tabs just show a "No config" hint.
+- **Pure `swiftc` + Makefile** — no Xcode project. One source file (`Sources/main.swift`).
+- **`LSUIElement` agent** — no dock icon; lives behind a menu-bar icon and the `kajo://` URL scheme.
+- **Gruvbox everywhere** — explicit palette, translucent `NSVisualEffectView` panel, quake-style vsync-synced slide animation.
+- **Config-driven** — everything personal lives in optional JSON files under `~/.config/kajo/`; the app ships sane defaults.
+
+## Wiki contents
+
+| Page | What's there |
+|---|---|
+| [[Installation]] | Prereqs, code signing, `make` targets, launch triggers, LaunchAgent, first-run permissions |
+| [[Tabs]] | In-depth overview of all 14 tabs |
+| [[Configuration]] | Full reference for every `~/.config/kajo/*.json` file, with examples |
+| [[URL Scheme and Automation]] | Every `kajo://` route, headless clipboard actions, Raycast script commands, CLI flags |
+| [[Troubleshooting]] | Signing/TCC gotchas, common pitfalls, debugging tips |
+
+## Quickstart
+
+```sh
+git clone https://github.com/Mangust1/kajo && cd kajo
+make install                    # build + sign + copy to /Applications + register kajo://
+open "kajo://tab/calendar"      # summon it
+```
+
+See [[Installation]] for signing options (the default `SIGN_ID` cert exists only in the author's keychain) and ways to wire up a hotkey.

@@ -1,0 +1,64 @@
+# Tabs
+
+14 tabs on a left icon rail. Each tab has an `ObservableObject` model owned by the panel controller, so state and polling survive while the panel is hidden; polling starts/stops per visible tab. Summon any tab directly with `kajo://tab/<name>` — the names below in parentheses.
+
+## Universal — work on any Mac
+
+### 📅 Calendar (`calendar`)
+World clocks for your configured cities with **live weather from Open-Meteo** (no API key needed), your home timezone highlighted, plus an **upcoming events** list via EventKit (needs Calendar permission). Cities and home timezone come from `calendar.json` — see [[Configuration]].
+
+### ⏱️ Timer (`timer`)
+Simple countdown timer, defaults to 25 min (pomodoro). The last-used duration persists across launches.
+
+### 🎵 Now Playing (`music`)
+Spotify transport: current track, play/pause, next/previous. Uses AppleScript automation (macOS locked down MediaRemote, so it's per-player; Spotify doesn't expose "next track" metadata). Needs the Automation → Spotify permission.
+
+### 🔊 Sound (`sound`)
+Output device picker, volume slider, and Bluetooth audio device connect/disconnect (via `blueutil`). Handles devices that expose volume only on channels 1/2 (Bluetooth/DACs/aggregates) instead of a main element.
+
+### 🔋 Power (`power`)
+Battery status at 1 s resolution: charge, health, cycle count, charging wattage, time estimates — read from IOKit power sources + SMC smart-battery keys.
+
+### 📶 Network (`network`)
+Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan), and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]).
+
+### ⚙️ System (`system`)
+Utility switches: **Keep Awake** (wraps `caffeinate -d -i`) and **Empty Trash** (Finder via AppleScript).
+
+### 😂 Memes (`memes`)
+A searchable image library with thumbnails — click to copy the image to the pasteboard, ready to paste into any chat. Add images straight from the clipboard, tag them inline, fuzzy-search over tags + filenames; deleted memes go to a local trash folder first.
+
+### 📋 Clipboard (`clipboard`)
+Full clipboard history manager (replaces Maccy-style tools):
+
+- **Text + image history**, newest-first, 100-item cap (configurable), persisted under `~/.config/kajo/clipboard/`
+- **Spotlight-style keyboard nav** — search field keeps focus, ↑/↓ move the selection, Enter copies + closes
+- **Secret lane** — copies marked `org.nspasteboard.ConcealedType` (e.g. 1Password) stay **in memory only**, masked, and auto-purge after ~20 s; they never touch disk. `TransientType` copies are skipped entirely.
+- **URL cleaner** — strips tracking parameters (`utm_*`, `fbclid`, `gclid`, `srsltid`, YouTube/Spotify `si`, X/Twitter `s`/`t`, …) and collapses Amazon links to `…/dp/ASIN`. Available as a wand button on URL rows, a context-menu entry, and the headless `kajo://clip/clean` route with HUD feedback.
+- **→ vim** — send a text item into a running Neovim (via `nvr`) as a new tab
+- **Headless routes** for hotkeys — see [[URL Scheme and Automation]]
+
+The monitor polls `NSPasteboard.changeCount` every 0.5 s for the whole app lifetime (macOS has no clipboard-change event), so it records copies all day even with the panel closed.
+
+## Optional — need your own backend
+
+Each shows a "No config" hint until its JSON file exists; see [[Configuration]].
+
+### 📡 UniFi (`unifi`)
+UniFi controller health: WAN status, ISP up/down, device/client counts. Polls `stat/health` every 5 s with a local controller account. Accepts self-signed controller HTTPS.
+
+### 🏠 Home (`home`)
+Home Assistant quick controls for a hand-picked entity list — toggle lights and switches, lock/unlock locks, view climate/sensor states. Long-lived access token + REST API, 5 s poll.
+
+### 🍓 Pi (`pi`)
+Health dashboard for a home server: expects a small JSON health endpoint (CPU, temperature, disk, per-service status) on your LAN. Optionally falls back to a **remote snapshot URL** (e.g. behind a CDN with a token header) when you're away — LAN is tried first with a short timeout.
+
+### 🔒 VPN (`vpn`)
+Detects and shows active VPN connections — **Twingate, OpenVPN, NordVPN** — via `utun` interfaces + running processes, with Tailscale detected separately (via its CLI) so its address doesn't confuse the heuristic.
+
+### 🤖 AI (`ai`)
+Status/usage panel for a **local LLM server** (an oMLX server on `127.0.0.1:8000` by default) — loaded models and usage at a glance.
+
+## Caching
+
+UniFi, Network, and Pi persist their last data to `UserDefaults` and render it **instantly** on open, then refresh in the background. "updating…" shows only on the very first load; a failed refresh keeps the cached view instead of flashing an offline state.

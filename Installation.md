@@ -1,0 +1,65 @@
+# Installation
+
+## Prerequisites
+
+- **macOS 14+**
+- **Xcode Command Line Tools** — `xcode-select --install` (just `swiftc` and `make`; no Xcode needed)
+- **Optional:** [`blueutil`](https://github.com/toy/blueutil) via Homebrew — only for Bluetooth connect/disconnect buttons in the Sound tab
+
+## Code signing (read this first)
+
+The Makefile signs every build with a **stable self-signed certificate** so macOS privacy permissions (TCC: Bluetooth, Location, Calendar, Spotify automation) persist across rebuilds. The cert named in `SIGN_ID` exists only in the author's keychain, so pick one:
+
+**(a) Recommended — create your own self-signed cert** with the exact name the Makefile expects (check `SIGN_ID` at the top of the `Makefile`):
+
+1. Keychain Access → Certificate Assistant → *Create a Certificate…*
+2. Name it to match `SIGN_ID`, Identity Type *Self-Signed Root*, Certificate Type **Code Signing**
+3. `make install`
+
+TCC grants now survive rebuilds, because the designated requirement stays stable.
+
+**(b) Simpler — ad-hoc signing.** Edit the Makefile: `SIGN_ID := -`. Works fine, but macOS treats every rebuild as a new app, so you'll re-approve permission prompts after each rebuild.
+
+## Build & install
+
+```sh
+make build      # swiftc -O → Kajo.app in the repo + codesign
+make install    # build + copy to /Applications + lsregister the kajo:// scheme
+make dev        # parallel "Kajo Dev.app" — own bundle id / kajodev:// scheme /
+                # ~/.config/kajo-dev/ config dir, runs alongside the daily driver
+```
+
+> ⚠️ **The live app is `/Applications/Kajo.app`.** `make build` alone only updates the repo copy — always `make install` to deploy. Only the `install` target registers the URL scheme, so the repo build can't shadow the installed one.
+
+> ⚠️ **Quit `Kajo Dev` when you're done testing.** A forgotten dev instance double-polls the clipboard and makes the panel feel sluggish.
+
+## A way to open it
+
+Kajo is summoned via `kajo://tab/<name>` URLs (see [[URL Scheme and Automation]]). Out of the box you get a **menu-bar icon** (grid symbol → menu of enabled tabs). Other options:
+
+- **[sketchybar](https://github.com/FelixKratz/SketchyBar):** point click scripts at tabs, e.g. `click_script="open 'kajo://tab/calendar'"` on the clock item, battery → power, volume → sound, …
+- **Raycast:** add the repo's `raycast-scripts/` directory as a Script Commands folder (see [[URL Scheme and Automation]]).
+- **Any hotkey tool** (skhd, Hammerspoon, macOS Shortcuts): bind `open -g "kajo://tab/<name>"`.
+
+Re-firing the same tab toggles the panel closed. Click outside or press `Esc` to dismiss — focus snaps back to the app you came from.
+
+## Always-on (optional)
+
+Opening any `kajo://` URL launches the app on demand, so a LaunchAgent is optional. For always-on, create `~/Library/LaunchAgents/fi.mangusti.kajo.plist` with `RunAtLoad` pointing at `/Applications/Kajo.app/Contents/MacOS/Kajo`.
+
+## First-run permissions
+
+macOS prompts as you open tabs — approve what you use:
+
+| Prompt | Needed by |
+|---|---|
+| Calendar | Calendar tab (upcoming events) |
+| Location | Network tab (CoreWLAN Wi-Fi scanning requires it) |
+| Bluetooth | Sound tab (device list) |
+| Automation → Spotify | Now Playing tab |
+
+The Network tab's silent **Wi-Fi priority toggle** additionally needs a sudoers rule granting `NOPASSWD` for `networksetup -ordernetworkservices` only (e.g. `/etc/sudoers.d/kajo-networksetup`, mode 0440). Skip it if you don't want that.
+
+## Install with Claude Code
+
+The repo's `README.md` carries a copy-paste onboarding prompt that walks [Claude Code](https://claude.com/claude-code) through all of the above on your Mac — signing, launch trigger, personalizing cities, and configuring only the tabs you actually run.

@@ -1,0 +1,67 @@
+# URL Scheme and Automation
+
+Kajo registers the **`kajo://`** URL scheme (`make install` does the `lsregister` step). Everything the app does can be triggered from the command line, hotkey tools, sketchybar, or Raycast.
+
+> Use **`open -g`** for headless actions so the triggering app keeps focus.
+
+## Summoning tabs
+
+```sh
+open "kajo://tab/calendar"     # open the panel on a tab
+open "kajo://calendar"         # short form, same thing
+open -g "kajo://hide"          # close the panel if it's open
+```
+
+Tab names: `calendar` `timer` `music` `sound` `power` `network` `unifi` `vpn` `home` `pi` `ai` `system` `memes` `clipboard` (same names as `enabledModules` in `config.json`).
+
+- Re-firing the currently visible tab **toggles the panel closed**.
+- An unknown name just toggles the panel on its last tab.
+- Dismissing the panel returns focus to the app you came from.
+
+## Headless clipboard actions
+
+No panel is shown for these — they act on the clipboard directly:
+
+| Route | What it does |
+|---|---|
+| `kajo://clip/prev` | Puts the **previous** clipboard item back on the pasteboard and floats it to the top — press again to ping-pong between your two latest copies. |
+| `kajo://clip/clean` | **URL cleaner:** strips tracking parameters from the URL on the clipboard and writes the clean version back (it also lands in history as a new item). Shows a transient HUD: *URL cleaned* / *already clean* / *not a URL*. |
+
+### What the URL cleaner strips
+
+- **Global tracker blocklist** — `utm_*`, `fbclid`, `gclid`, `gclsrc`, `dclid`, `msclkid`, `yclid`, `twclid`, `ttclid`, `igsh(id)`, `srsltid`, `spm`, `mc_*`, `pk_*`, `ref`, `ref_src`, and friends.
+- **Host-scoped rules** where a param is only junk on that site: YouTube/Spotify `si` (+ YouTube `feature`, `pp`), X/Twitter `s`, `t`.
+- **Amazon:** any product URL collapses to `https://amazon.xx/dp/ASIN`.
+
+Legit query params (`?q=`, `?id=`, …) and `#fragments` are left untouched. Kept parameter values stay byte-identical (no re-encoding).
+
+## Raycast script commands
+
+The repo ships ready-made Script Commands in **`raycast-scripts/`**:
+
+| Script | Runs |
+|---|---|
+| `kajo-clipboard.sh` | `open "kajo://tab/clipboard"` — summon clipboard history |
+| `kajo-paste-previous.sh` | `open -g "kajo://clip/prev"` |
+| `kajo-clean-url.sh` | `open -g "kajo://clip/clean"` |
+
+Setup: Raycast → Settings → Extensions → **Script Commands → Add Directory** → pick `raycast-scripts/` (Raycast does **not** scan subfolders — add that exact directory), then assign hotkeys to the commands.
+
+> ⚠️ **Use Script Commands, not Raycast Quicklinks**, for the clipboard actions: opening a Quicklink copies its URL to the clipboard (polluting the history you're about to act on) and activates the frontmost app. Kajo ignores its own `kajo://` strings when capturing, but Script Commands avoid the problem entirely.
+
+## CLI flags
+
+```sh
+/Applications/Kajo.app/Contents/MacOS/Kajo --clean-url "https://example.com/?utm_source=x"
+# → https://example.com/
+```
+
+Prints the cleaned URL (or the input unchanged if it isn't an http(s) URL) and exits — handy for scripting and for testing blocklist changes.
+
+## sketchybar example
+
+```sh
+sketchybar --set clock   click_script="open 'kajo://tab/calendar'"
+sketchybar --set battery click_script="open 'kajo://tab/power'"
+sketchybar --set volume  click_script="open 'kajo://tab/sound'"
+```
