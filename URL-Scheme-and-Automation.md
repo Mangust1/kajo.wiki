@@ -44,6 +44,7 @@ The repo ships ready-made Script Commands in **`raycast-scripts/`**:
 | `kajo-clipboard.sh` | `open "kajo://tab/clipboard"` — summon clipboard history |
 | `kajo-paste-previous.sh` | `open -g "kajo://clip/prev"` |
 | `kajo-clean-url.sh` | `open -g "kajo://clip/clean"` |
+| `kajo-clipboard-to-thor.sh` | `kdeconnect-cli --send-clipboard` directly (current clipboard → paired Android device; Kajo not involved) |
 
 Setup: Raycast → Settings → Extensions → **Script Commands → Add Directory** → pick `raycast-scripts/` (Raycast does **not** scan subfolders — add that exact directory), then assign hotkeys to the commands.
 

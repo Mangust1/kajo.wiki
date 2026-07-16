@@ -49,7 +49,9 @@ Files holding secrets (`unifi.json`, `ha.json`, `pi.json`) should be `chmod 600`
   "secretTTLSeconds": 20,
   "maxImageMB": 5,
   "nvrPath": "~/Library/Python/3.14/bin/nvr",
-  "nvimSocket": "/tmp/nvimsocket2"
+  "nvimSocket": "/tmp/nvimsocket2",
+  "kdeconnectCli": "/Applications/KDE Connect.app/Contents/MacOS/kdeconnect-cli",
+  "kdeconnectDeviceId": ""
 }
 ```
 
@@ -57,6 +59,7 @@ Files holding secrets (`unifi.json`, `ha.json`, `pi.json`) should be `chmod 600`
 - `secretTTLSeconds` — how long concealed copies (passwords) stay pasteable in the in-memory secret lane.
 - `maxImageMB` — image captures larger than this are skipped.
 - `nvrPath` / `nvimSocket` — for the "→ vim" action ([neovim-remote](https://github.com/mhinz/neovim-remote) binary + the socket your nvim listens on). Irrelevant if you don't use it.
+- `kdeconnectCli` / `kdeconnectDeviceId` — for the "📱 → Thor" send-to-Android action. Both optional: the CLI defaults to the KDE Connect.app bundle path, and an empty device id means "first paired + reachable device" (`kdeconnect-cli --list-available --id-only` shows ids if you want to pin one).
 
 History itself is stored at `~/.config/kajo/clipboard/` (`index.json` + `files/` for images).
 
