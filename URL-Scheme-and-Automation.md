@@ -12,7 +12,7 @@ open "kajo://calendar"         # short form, same thing
 open -g "kajo://hide"          # close the panel if it's open
 ```
 
-Tab names: `calendar` `timer` `music` `sound` `power` `network` `unifi` `vpn` `home` `pi` `ai` `system` `memes` `clipboard` (same names as `enabledModules` in `config.json`).
+Tab names: `calendar` `timer` `music` `sound` `power` `network` `unifi` `vpn` `home` `pi` `ai` `system` `currency` `memes` `clipboard` (same names as `enabledModules` in `config.json`).
 
 - Re-firing the currently visible tab **toggles the panel closed**.
 - An unknown name just toggles the panel on its last tab.
@@ -42,6 +42,7 @@ The repo ships ready-made Script Commands in **`raycast-scripts/`**:
 | Script | Runs |
 |---|---|
 | `kajo-clipboard.sh` | `open "kajo://tab/clipboard"` — summon clipboard history |
+| `kajo-currency.sh` | `open "kajo://tab/currency"` — summon the currency converter |
 | `kajo-paste-previous.sh` | `open -g "kajo://clip/prev"` |
 | `kajo-clean-url.sh` | `open -g "kajo://clip/clean"` |
 | `kajo-clipboard-to-thor.sh` | `kdeconnect-cli --send-clipboard` directly (current clipboard → paired Android device; Kajo not involved) |

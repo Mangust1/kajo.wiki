@@ -12,7 +12,7 @@
 
 ## At a glance
 
-- **14 tabs** — 9 work for anyone out of the box, 5 optional ones expect your own backend (UniFi, Home Assistant, a Pi health endpoint, VPN clients, a local LLM server). Unconfigured tabs just show a "No config" hint.
+- **15 tabs** — 10 work for anyone out of the box, 5 optional ones expect your own backend (UniFi, Home Assistant, a Pi health endpoint, VPN clients, a local LLM server). Unconfigured tabs just show a "No config" hint.
 - **Pure `swiftc` + Makefile** — no Xcode project. One source file (`Sources/main.swift`).
 - **`LSUIElement` agent** — no dock icon; lives behind a menu-bar icon and the `kajo://` URL scheme.
 - **Gruvbox everywhere** — explicit palette, translucent `NSVisualEffectView` panel, quake-style vsync-synced slide animation.
@@ -23,7 +23,7 @@
 | Page | What's there |
 |---|---|
 | [[Installation]] | Prereqs, code signing, `make` targets, launch triggers, LaunchAgent, first-run permissions |
-| [[Tabs]] | In-depth overview of all 14 tabs |
+| [[Tabs]] | In-depth overview of all 15 tabs |
 | [[Configuration]] | Full reference for every `~/.config/kajo/*.json` file, with examples |
 | [[URL Scheme and Automation]] | Every `kajo://` route, headless clipboard actions, Raycast script commands, CLI flags |
 | [[Troubleshooting]] | Signing/TCC gotchas, common pitfalls, debugging tips |
