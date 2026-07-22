@@ -34,7 +34,7 @@ Full clipboard history manager (replaces Maccy-style tools):
 - **Text + image history**, newest-first, 100-item cap (configurable), persisted under `~/.config/kajo/clipboard/`
 - **Spotlight-style keyboard nav** — search field keeps focus, ↑/↓ move the selection, Enter copies + closes
 - **Secret lane** — copies marked `org.nspasteboard.ConcealedType` (e.g. 1Password) stay **in memory only**, masked, and auto-purge after ~20 s; they never touch disk. `TransientType` copies are skipped entirely.
-- **URL cleaner** — strips tracking parameters (`utm_*`, `fbclid`, `gclid`, `srsltid`, YouTube/Spotify `si`, X/Twitter `s`/`t`, …) and collapses Amazon links to `…/dp/ASIN`. Available as a wand button on URL rows, a context-menu entry, and the headless `kajo://clip/clean` route with HUD feedback.
+- **URL cleaner** — strips tracking parameters (`utm_*`, `fbclid`, `gclid`, `srsltid`, YouTube/Spotify `si`, X/Twitter `s`/`t`, Booking.com session/affiliate + search-results junk, …) and collapses Amazon links to `…/dp/ASIN`. Available as a wand button on URL rows, a context-menu entry, and the headless `kajo://clip/clean` route with HUD feedback.
 - **→ vim** — send a text item into a running Neovim (via `nvr`) as a new tab
 - **📱 → Thor** — push a text item into a paired Android device's clipboard via [KDE Connect](https://kdeconnect.kde.org/) (`kdeconnect-cli --send-clipboard`). Secrets are excluded. Zero config if KDE Connect is installed and one device is paired; see [[Configuration]] to pin a device. (Named after the author's AYN Thor handheld.)
 - **Headless routes** for hotkeys — see [[URL Scheme and Automation]]
