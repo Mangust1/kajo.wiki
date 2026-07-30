@@ -30,7 +30,7 @@ No panel is shown for these — they act on the clipboard directly:
 ### What the URL cleaner strips
 
 - **Global tracker blocklist** — `utm_*`, `fbclid`, `gclid`, `gclsrc`, `dclid`, `msclkid`, `yclid`, `twclid`, `ttclid`, `igsh(id)`, `srsltid`, `spm`, `mc_*`, `pk_*`, `ref`, `ref_src`, and friends.
-- **Host-scoped rules** where a param is only junk on that site: YouTube/Spotify `si` (+ YouTube `feature`, `pp`), X/Twitter `s`, `t`, Booking.com session/affiliate + search-results tracking (`sid`, `aid`, `label`, `srpvid`, `srepoch`, `matching_block_id`, `atlas_src`, `sr_order`, `ucfs`, `dest_id`, `dest_type`) while keeping the dates and party size.
+- **Host-scoped rules** where a param is only junk on that site: YouTube/Spotify `si` (+ YouTube `feature`, `pp`), X/Twitter `s`, `t`, Booking.com session/affiliate + search-results tracking (`sid`, `aid`, `label`, `srpvid`, `srepoch`, `matching_block_id`, `atlas_src`, `sr_order`, `ucfs`, `dest_id`, `dest_type`) while keeping the dates and party size, and Threads (`xmt`, `slof`).
 - **Amazon:** any product URL collapses to `https://amazon.xx/dp/ASIN`.
 
 Legit query params (`?q=`, `?id=`, …) and `#fragments` are left untouched. Kept parameter values stay byte-identical (no re-encoding).

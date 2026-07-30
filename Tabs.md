@@ -23,7 +23,7 @@ Battery status at 1 s resolution: charge, health, cycle count, charging wattage,
 Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan), and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]).
 
 ### ⚙️ System (`system`)
-Utility switches: **Keep Awake** (wraps `caffeinate -d -i`) and **Empty Trash** (Finder via AppleScript).
+Utility switches: **Keep Awake** (wraps `caffeinate -d -i -w <Kajo's pid>`) and **Empty Trash** (Finder via AppleScript). The `-w` makes `caffeinate` watch Kajo's own process and exit the moment Kajo does — quit, reinstall, crash, or SIGKILL — so a stray `caffeinate` can never orphan and silently block sleep across app restarts.
 
 ### 😂 Memes (`memes`)
 A searchable image library with thumbnails — click to copy the image to the pasteboard, ready to paste into any chat. Add images straight from the clipboard, tag them inline, fuzzy-search over tags + filenames; deleted memes go to a local trash folder first.
@@ -34,7 +34,7 @@ Full clipboard history manager (replaces Maccy-style tools):
 - **Text + image history**, newest-first, 100-item cap (configurable), persisted under `~/.config/kajo/clipboard/`
 - **Spotlight-style keyboard nav** — search field keeps focus, ↑/↓ move the selection, Enter copies + closes
 - **Secret lane** — copies marked `org.nspasteboard.ConcealedType` (e.g. 1Password) stay **in memory only**, masked, and auto-purge after ~20 s; they never touch disk. `TransientType` copies are skipped entirely.
-- **URL cleaner** — strips tracking parameters (`utm_*`, `fbclid`, `gclid`, `srsltid`, YouTube/Spotify `si`, X/Twitter `s`/`t`, Booking.com session/affiliate + search-results junk, …) and collapses Amazon links to `…/dp/ASIN`. Available as a wand button on URL rows, a context-menu entry, and the headless `kajo://clip/clean` route with HUD feedback.
+- **URL cleaner** — strips tracking parameters (`utm_*`, `fbclid`, `gclid`, `srsltid`, YouTube/Spotify `si`, X/Twitter `s`/`t`, Booking.com session/affiliate + search-results junk, Threads `xmt`/`slof`, …) and collapses Amazon links to `…/dp/ASIN`. Available as a wand button on URL rows, a context-menu entry, and the headless `kajo://clip/clean` route with HUD feedback.
 - **→ vim** — send a text item into a running Neovim (via `nvr`) as a new tab
 - **📱 → Thor** — push a text item into a paired Android device's clipboard via [KDE Connect](https://kdeconnect.kde.org/) (`kdeconnect-cli --send-clipboard`). Secrets are excluded. Zero config if KDE Connect is installed and one device is paired; see [[Configuration]] to pin a device. (Named after the author's AYN Thor handheld.)
 - **Headless routes** for hotkeys — see [[URL Scheme and Automation]]
