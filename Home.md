@@ -13,7 +13,7 @@
 ## At a glance
 
 - **15 tabs** — 10 work for anyone out of the box, 5 optional ones expect your own backend (UniFi, Home Assistant, a Pi health endpoint, VPN clients, a local LLM server). Unconfigured tabs just show a "No config" hint.
-- **Pure `swiftc` + Makefile** — no Xcode project. One source file (`Sources/main.swift`).
+- **Pure `swiftc` + Makefile** — no Xcode project. Source is split per-tab across `Sources/*.swift` (one file per tab + Theme/Config/Panel/App infra); `main.swift` holds only the bootstrap/entry. The Makefile globs `Sources/*.swift`.
 - **`LSUIElement` agent** — no dock icon; lives behind a menu-bar icon and the `kajo://` URL scheme.
 - **Gruvbox everywhere** — explicit palette, translucent `NSVisualEffectView` panel, quake-style vsync-synced slide animation.
 - **Config-driven** — everything personal lives in optional JSON files under `~/.config/kajo/`; the app ships sane defaults.

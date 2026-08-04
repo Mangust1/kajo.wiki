@@ -30,7 +30,7 @@ That tab needs its JSON file in `~/.config/kajo/` — see [[Configuration]]. Con
 
 ## Volume slider reads 0 for my Bluetooth device / DAC
 
-Many outputs expose no main-element volume — it lives on channels 1/2. Kajo's getter averages the channels as a fallback; if you still see 0 on some exotic device, that's the place to look (`SoundModel` in `Sources/main.swift`).
+Many outputs expose no main-element volume — it lives on channels 1/2. Kajo's getter averages the channels as a fallback; if you still see 0 on some exotic device, that's the place to look (`SoundModel` in `Sources/Sound.swift`).
 
 ## Wi-Fi scan shows nothing
 

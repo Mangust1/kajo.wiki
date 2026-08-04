@@ -48,7 +48,7 @@ A small multi-currency converter — **EUR / THB / MYR** by default. Type a numb
 
 - **Rates** come from [Frankfurter](https://api.frankfurter.app) (ECB reference rates, **no API key**), EUR-based, fetched once per open and cached 6 h. A ↻ button forces a refresh; a footer line shows the rate date so you can see staleness.
 - **Conversion is local** — one source-of-truth amount in EUR; editing a field back-solves it, the others re-render. The network is only touched to (re)load the rate table.
-- **Add more currencies** by editing the `currencies` array in `Sources/main.swift` — one `Ccy(code:flag:)` line drives the API request, rate table, rows, and Tab/Shift-Tab order. The code must be one Frankfurter serves (~30 ECB majors + THB, MYR, SGD, …; no crypto).
+- **Add more currencies** by editing the `currencies` array in `Sources/Currency.swift` — one `Ccy(code:flag:)` line drives the API request, rate table, rows, and Tab/Shift-Tab order. The code must be one Frankfurter serves (~30 ECB majors + THB, MYR, SGD, …; no crypto).
 
 ## Optional — need your own backend
 
