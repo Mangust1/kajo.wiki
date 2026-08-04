@@ -16,6 +16,8 @@ Spotify transport: current track, play/pause, next/previous. Uses AppleScript au
 ### 🔊 Sound (`sound`)
 Output device picker, volume slider, and Bluetooth audio device connect/disconnect (via `blueutil`). Handles devices that expose volume only on channels 1/2 (Bluetooth/DACs/aggregates) instead of a main element.
 
+Connected Bluetooth audio devices also show **battery levels** under the device name — AirPods report Left / Right / Case, other headphones a single %. Levels come from `system_profiler SPBluetoothDataType -json` (built-in, no extra tooling), matched to devices by MAC address. Fetched once when the Sound tab opens (~1s, in the background), so the device list appears instantly and battery fills in a moment later.
+
 ### 🔋 Power (`power`)
 Battery status at 1 s resolution: charge, health, cycle count, charging wattage, time estimates — read from IOKit power sources + SMC smart-battery keys.
 
