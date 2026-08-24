@@ -48,7 +48,7 @@ Full clipboard history manager (replaces Maccy-style tools):
 The monitor polls `NSPasteboard.changeCount` every 0.5 s for the whole app lifetime (macOS has no clipboard-change event), so it records copies all day even with the panel closed.
 
 ### 💱 Currency (`currency`)
-A small multi-currency converter — **EUR / THB / MYR** by default. Type a number in any field and the other two convert live.
+A small multi-currency converter — **EUR / GBP / THB / MYR** by default. Type a number in any field and the others convert live.
 
 - **Rates** come from [Frankfurter](https://api.frankfurter.app) (ECB reference rates, **no API key**), EUR-based, fetched once per open and cached 6 h. A ↻ button forces a refresh; a footer line shows the rate date so you can see staleness.
 - **Conversion is local** — one source-of-truth amount in EUR; editing a field back-solves it, the others re-render. The network is only touched to (re)load the rate table.
