@@ -22,7 +22,7 @@ Connected Bluetooth audio devices also show **battery levels** under the device 
 Battery status at 1 s resolution: charge, health, cycle count, charging wattage, time estimates — read from IOKit power sources + SMC smart-battery keys.
 
 ### 📶 Network (`network`)
-Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan), and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]). The **Wi-Fi IP** (en0) and **Public IP** rows each have a copy button (📄 → ✓ on copy).
+Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan), and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]). The **Wi-Fi IP** (en0), **LAN IP** (first wired/Ethernet service with an address — only shown when a cable's in), and **Public IP** rows each have a copy button (📄 → ✓ on copy).
 
 The Priority section also shows **"Active now: <service>"** — the interface *actually* carrying the default route (via `route -n get default`, mapped to its hardware-port name). It's ✓ green when the live primary matches the Wi-Fi first/last preference, ⚠️ yellow when it doesn't (what you wished ≠ what you're getting — e.g. Wi-Fi-first set but a Thunderbolt Ethernet dock is really primary).
 
