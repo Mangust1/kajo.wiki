@@ -28,6 +28,8 @@ Pinned to the bottom of the tab is a **speed test** with a Built-in ⇄ Ookla en
 - **Built-in** — macOS's own `networkQuality` (tests against Apple's CDN, no dependency). Runs in two phases so ↓ then ↑ land as each finishes; can't stream a live climbing number.
 - **Ookla** — the official `speedtest` CLI (`brew install speedtest`); its `jsonl` stream is parsed line-by-line so ↓/↑ climb **live** during the test. The toggle only appears if the binary is installed.
 
+After a run a 📄 copy button appears — it copies a labeled summary (down/up/ping, plus the engine name), e.g. `Apple speed test\ndown: 859 Mbps  up: 96 Mbps  ping: 22 ms`. The on-screen layout is unchanged; only the clipboard text is formatted.
+
 ### ⚙️ System (`system`)
 Utility switches: **Keep Awake** (wraps `caffeinate -d -i -w <Kajo's pid>`) and **Empty Trash** (Finder via AppleScript). The `-w` makes `caffeinate` watch Kajo's own process and exit the moment Kajo does — quit, reinstall, crash, or SIGKILL — so a stray `caffeinate` can never orphan and silently block sleep across app restarts.
 
