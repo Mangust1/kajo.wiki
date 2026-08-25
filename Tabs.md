@@ -22,7 +22,7 @@ Connected Bluetooth audio devices also show **battery levels** under the device 
 Battery status at 1 s resolution: charge, health, cycle count, charging wattage, time estimates — read from IOKit power sources + SMC smart-battery keys.
 
 ### 📶 Network (`network`)
-Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan), and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]).
+Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan), and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]). The **Local IP** and **Public IP** rows each have a copy button (📄 → ✓ on copy).
 
 Pinned to the bottom of the tab is a **speed test** with a Built-in ⇄ Ookla engine toggle (choice persists):
 - **Built-in** — macOS's own `networkQuality` (tests against Apple's CDN, no dependency). Runs in two phases so ↓ then ↑ land as each finishes; can't stream a live climbing number.
