@@ -63,7 +63,7 @@ A small multi-currency converter — **EUR / GBP / THB / MYR** by default. Type 
 Each shows a "No config" hint until its JSON file exists; see [[Configuration]].
 
 ### 📡 UniFi (`unifi`)
-UniFi controller health: WAN status, ISP up/down, device/client counts. Polls `stat/health` every 5 s with a local controller account. Accepts self-signed controller HTTPS.
+UniFi controller health: WAN status, ISP up/down, device/client counts. Polls `stat/health` every 5 s with a local controller account. Accepts self-signed controller HTTPS. The **WAN IP** (the UCG's public IP) row has a copy button (📄 → ✓).
 
 ### 🏠 Home (`home`)
 Home Assistant quick controls for a hand-picked entity list — toggle lights and switches, lock/unlock locks, view climate/sensor states. Long-lived access token + REST API, 5 s poll.
