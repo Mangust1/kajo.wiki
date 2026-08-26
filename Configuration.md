@@ -4,12 +4,22 @@ All config lives in **`~/.config/kajo/`** (the dev build reads `~/.config/kajo-d
 
 Files holding secrets (`unifi.json`, `ha.json`, `pi.json`) should be `chmod 600`. Paths support `~`. The repo's `config-examples/` folder has copy-paste starting points.
 
+## Settings window (the easy way)
+
+You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — open it from the **menu-bar icon → *Settings…***, the **System tab's Settings button**, or `open "kajo://config"`. It's an external window (not the drop-down panel) that edits every file below:
+
+- **Per-file typed forms** — toggles, text/secure fields, add/remove rows for lists (calendar cities, HA entities, currencies) and the enabled-modules grid — **plus a raw-JSON view**; a segmented switch at the top-right flips between them and they stay in sync.
+- **Every tab is listed**, including config-less ones (grouped under *NO SETTINGS* with a note) — nothing looks forgotten. Disabled modules still show and stay editable; the config just does nothing until the tab is re-enabled.
+- When a file **doesn't exist yet**, the form pre-fills the app's current effective defaults so it's never blank.
+- **Save** writes the file (secrets `chmod 600`) and validates JSON; **Relaunch Kajo** applies it (~0.4 s). Config still loads at launch, so a relaunch is needed to apply.
+
 | File | Controls |
 |---|---|
 | `config.json` | Which tabs are enabled + the menu-bar icon |
 | `calendar.json` | World-clock cities + home timezone |
 | `clipboard.json` | History cap, secret TTL, image size cap, Neovim integration |
 | `ai.json` | Local LLM server URL |
+| `currency.json` | Currencies in the converter (code + flag emoji) |
 | `unifi.json` | UniFi controller endpoint + credentials *(secret)* |
 | `ha.json` | Home Assistant URL + token + entity list *(secret)* |
 | `pi.json` | Pi health endpoints + optional remote token *(secret)* |
@@ -68,6 +78,24 @@ History itself is stored at `~/.config/kajo/clipboard/` (`index.json` + `files/`
 ```json
 { "omlxURL": "http://127.0.0.1:8000" }
 ```
+
+## currency.json — converter currencies
+
+```json
+{
+  "currencies": [
+    {"code": "EUR", "flag": "🇪🇺"},
+    {"code": "GBP", "flag": "🇬🇧"},
+    {"code": "THB", "flag": "🇹🇭"},
+    {"code": "MYR", "flag": "🇲🇾"}
+  ]
+}
+```
+
+- Each entry is a `code` + a `flag` emoji shown in the row.
+- **EUR is the base** (Frankfurter's rates are EUR-relative) and is always forced first, regardless of order — it's re-inserted if you omit it.
+- Codes must be ones Frankfurter serves (ECB majors + THB, MYR, SGD, …; no crypto). See the supported list at `https://api.frankfurter.app/currencies`.
+- Omit the file → defaults to EUR / GBP / THB / MYR.
 
 ## unifi.json — UniFi controller *(secret, chmod 600)*
 

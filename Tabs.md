@@ -35,6 +35,10 @@ After a run a 📄 copy button appears — it copies a labeled summary (down/up/
 ### ⚙️ System (`system`)
 Utility switches: **Keep Awake** (wraps `caffeinate -d -i -w <Kajo's pid>`) and **Empty Trash** (Finder via AppleScript). The `-w` makes `caffeinate` watch Kajo's own process and exit the moment Kajo does — quit, reinstall, crash, or SIGKILL — so a stray `caffeinate` can never orphan and silently block sleep across app restarts.
 
+Keep Awake has both a **master toggle** (indefinite) and a row of **duration presets** — **15m / 30m / 1h / 2h / 4h** — that start a *timed* keep-awake with a live countdown ("1h 23m left") and auto-release when it expires. Tapping the active preset (or the toggle) turns it off. The preset still uses the `-w <pid>` guard, so it can't orphan.
+
+Pinned to the bottom edge is a **Settings** button that opens the [[Configuration|config window]] (same as the menu-bar *Settings…* item / `kajo://config`).
+
 ### 😂 Memes (`memes`)
 A searchable image library with thumbnails — click to copy the image to the pasteboard, ready to paste into any chat. Add images straight from the clipboard, tag them inline, fuzzy-search over tags + filenames; deleted memes go to a local trash folder first.
 
@@ -56,7 +60,7 @@ A small multi-currency converter — **EUR / GBP / THB / MYR** by default. Type 
 
 - **Rates** come from [Frankfurter](https://api.frankfurter.app) (ECB reference rates, **no API key**), EUR-based, fetched once per open and cached 6 h. A ↻ button forces a refresh; a footer line shows the rate date so you can see staleness.
 - **Conversion is local** — one source-of-truth amount in EUR; editing a field back-solves it, the others re-render. The network is only touched to (re)load the rate table.
-- **Add more currencies** by editing the `currencies` array in `Sources/Currency.swift` — one `Ccy(code:flag:)` line drives the API request, rate table, rows, and Tab/Shift-Tab order. The code must be one Frankfurter serves (~30 ECB majors + THB, MYR, SGD, …; no crypto).
+- **Add/remove currencies** in the [[Configuration|Settings window]] (Currency tab — a `code` + `flag` per row) or by editing `currency.json` directly; the list drives the API request, rate table, rows, and Tab/Shift-Tab order. **EUR is the base and always shown first** regardless of order. Codes must be ones Frankfurter serves (~30 ECB majors + THB, MYR, SGD, …; no crypto). With no config file it falls back to the EUR/GBP/THB/MYR defaults baked into `Sources/Currency.swift`.
 
 ## Optional — need your own backend
 

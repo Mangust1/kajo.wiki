@@ -20,7 +20,17 @@ TCC grants now survive rebuilds, because the designated requirement stays stable
 
 **(b) Simpler — ad-hoc signing.** Edit the Makefile: `SIGN_ID := -`. Works fine, but macOS treats every rebuild as a new app, so you'll re-approve permission prompts after each rebuild.
 
-## Build & install
+## Quick install — `install.sh`
+
+```sh
+./install.sh                 # auto: use existing "Kajo Self-Signed" cert, else ad-hoc
+./install.sh --self-signed   # create the self-signed cert (TCC persists across rebuilds)
+./install.sh --adhoc         # ad-hoc sign; simplest, but re-approve TCC each rebuild
+```
+
+The installer checks prerequisites (macOS 14+, Command Line Tools, `swiftc`/`make`), sorts out the signing identity (detects an existing `Kajo Self-Signed` cert, or creates one with `--self-signed`, or falls back to ad-hoc), runs `make install`, and prints next steps. It's the hands-off equivalent of the manual steps below.
+
+## Build & install (manual)
 
 ```sh
 make build      # swiftc -O → Kajo.app in the repo + codesign
@@ -28,6 +38,8 @@ make install    # build + copy to /Applications + lsregister the kajo:// scheme
 make dev        # parallel "Kajo Dev.app" — own bundle id / kajodev:// scheme /
                 # ~/.config/kajo-dev/ config dir, runs alongside the daily driver
 ```
+
+`SIGN_ID` is overridable from the environment, e.g. `make install SIGN_ID=-` for ad-hoc.
 
 > ⚠️ **The live app is `/Applications/Kajo.app`.** `make build` alone only updates the repo copy — always `make install` to deploy. Only the `install` target registers the URL scheme, so the repo build can't shadow the installed one.
 
