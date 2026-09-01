@@ -29,7 +29,7 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 ```json
 {
   "enabledModules": ["calendar", "timer", "music", "sound", "power", "network",
-                     "unifi", "vpn", "home", "pi", "ai", "system", "memes", "clipboard"],
+                     "unifi", "vpn", "home", "pi", "ai", "system", "memes", "clipboard", "hours"],
   "menuBarIcon": true
 }
 ```
@@ -151,4 +151,5 @@ Any endpoint returning the expected JSON shape works (the author runs a small co
 
 - **World cities fallback** — without `calendar.json`, built-in defaults apply.
 - **Memes library** — stored at `~/.config/kajo/memes/` (`index.json` + `files/` + `trash/`); images are added from the clipboard inside the tab, not by dropping files.
+- **Hours log** — the work-hour entries are stored at `~/.config/kajo/hours.json` (a JSON array of `{task, start, end}`). No config file; the tab creates and manages it.
 - **Wi-Fi priority toggle** — needs a sudoers rule, not a JSON file; see [[Installation]].

@@ -1,6 +1,6 @@
 # Tabs
 
-15 tabs on a left icon rail. Each tab has an `ObservableObject` model owned by the panel controller, so state and polling survive while the panel is hidden; polling starts/stops per visible tab. Summon any tab directly with `kajo://tab/<name>` — the names below in parentheses.
+16 tabs on a left icon rail. Each tab has an `ObservableObject` model owned by the panel controller, so state and polling survive while the panel is hidden; polling starts/stops per visible tab. Summon any tab directly with `kajo://tab/<name>` — the names below in parentheses.
 
 ## Universal — work on any Mac
 
@@ -61,6 +61,19 @@ A small multi-currency converter — **EUR / GBP / THB / MYR** by default. Type 
 - **Rates** come from [Frankfurter](https://api.frankfurter.app) (ECB reference rates, **no API key**), EUR-based, fetched once per open and cached 6 h. A ↻ button forces a refresh; a footer line shows the rate date so you can see staleness.
 - **Conversion is local** — one source-of-truth amount in EUR; editing a field back-solves it, the others re-render. The network is only touched to (re)load the rate table.
 - **Add/remove currencies** in the [[Configuration|Settings window]] (Currency tab — a `code` + `flag` per row) or by editing `currency.json` directly; the list drives the API request, rate table, rows, and Tab/Shift-Tab order. **EUR is the base and always shown first** regardless of order. Codes must be ones Frankfurter serves (~30 ECB majors + THB, MYR, SGD, …; no crypto). With no config file it falls back to the EUR/GBP/THB/MYR defaults baked into `Sources/Currency.swift`.
+
+### ⏲️ Hours (`hours`)
+A no-frills **work-hour tracker** — a stopwatch with a text label that saves each session as a logged entry (replaces Toggl for the author's Severa timesheet workflow). Data lives in `~/.config/kajo/hours.json`.
+
+- **Track** — type what you're working on, hit ▶ (or Enter); a live `HH:MM:SS` counter runs in the card. ⏹ stops and logs it. Accidental sub-1-second taps are discarded. The ticker only runs while something's active, and survives panel hide.
+- **Log** — completed entries grouped by day (newest first), each showing task, start–end, and duration, with a per-day subtotal and a month total. Click any entry to **edit** it inline — task text plus `.field` date pickers for start/end (Enter saves) — or **delete** it. **＋** adds a manual entry (a 1-hour block; on past months it anchors to noon of the last day).
+- **Resume** (⟳ on a row) stops whatever's running and starts a fresh entry with the same task text.
+- **Per-entry copy** (📄 → ✓) copies just that entry's task text — handy when pasting descriptions one-by-one.
+- **Month nav** — ‹ / › walk months; the log and totals scope to the shown month.
+- **Copy month for Severa** (📄 in the month bar) puts a chronological plain-text list on the clipboard — `d.M.  task — N.NN h` per entry plus a total — ready to paste (the author has a vim keybind for it).
+- **Open in a window** (🗔) pops the month's log into a **floating always-on-top** `NSWindow` (closes the drop-down panel) so you can park it beside the browser while filling the timesheet; its rows carry the same copy button, on the **left** for less mouse travel.
+
+Launch it with a hotkey via the Raycast script (`raycast-scripts/kajo-hours.sh`, `open kajo://tab/hours`) — see [[URL Scheme and Automation]].
 
 ## Optional — need your own backend
 
