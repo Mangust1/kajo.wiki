@@ -66,7 +66,7 @@ A small multi-currency converter — **EUR / GBP / THB / MYR** by default. Type 
 A no-frills **work-hour tracker** — a stopwatch with a text label that saves each session as a logged entry (replaces Toggl for the author's Severa timesheet workflow). Data lives in `~/.config/kajo/hours.json`.
 
 - **Track** — type what you're working on, hit ▶ (or Enter); a live `HH:MM:SS` counter runs in the card. ⏹ stops and logs it. Accidental sub-1-second taps are discarded. The ticker only runs while something's active, and survives panel hide.
-- **Log** — completed entries grouped by day (newest first), each showing task, start–end, and duration, with a per-day subtotal and a month total. Click any entry to **edit** it inline — task text plus `.field` date pickers for start/end (Enter saves) — or **delete** it. **＋** adds a manual entry (a 1-hour block; on past months it anchors to noon of the last day).
+- **Log** — completed entries grouped by day (newest first), each showing task, start–end, and duration, with a per-day subtotal and a month total. Click any entry to **edit** it inline — task text plus `.field` date pickers for start/end — or **delete** it. The **running** entry is editable too: tap its card at the top to change the task text or start time (the End field shows "running…"). In the editor, **Enter** saves from any field and **Tab / Shift-Tab** walk the fields (including each date picker's day/month/year/hour/min sub-components). **＋** adds a manual entry (a 1-hour block; on past months it anchors to noon of the last day).
 - **Resume** (⟳ on a row) stops whatever's running and starts a fresh entry with the same task text.
 - **Per-entry copy** (📄 → ✓) copies just that entry's task text — handy when pasting descriptions one-by-one.
 - **Month nav** — ‹ / › walk months; the log and totals scope to the shown month.
@@ -74,6 +74,8 @@ A no-frills **work-hour tracker** — a stopwatch with a text label that saves e
 - **Open in a window** (🗔) pops the month's log into a **floating always-on-top** `NSWindow` (closes the drop-down panel) so you can park it beside the browser while filling the timesheet; its rows carry the same copy button, on the **left** for less mouse travel.
 
 Launch it with a hotkey via the Raycast script (`raycast-scripts/kajo-hours.sh`, `open kajo://tab/hours`) — see [[URL Scheme and Automation]].
+
+**SketchyBar indicator** (author's setup, not shipped in the repo) — a Spotify-style bar item that reads `~/.config/kajo/hours.json` (the running entry is the one object with no `end` key) and, while a timer runs, shows a scrolling `task · elapsed` label; when idle it collapses to just a clock icon. Clicking it opens the tab. Plugin polls every 10 s.
 
 ## Optional — need your own backend
 
