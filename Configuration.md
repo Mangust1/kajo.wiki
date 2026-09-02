@@ -23,6 +23,7 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 | `unifi.json` | UniFi controller endpoint + credentials *(secret)* |
 | `ha.json` | Home Assistant URL + token + entity list *(secret)* |
 | `pi.json` | Pi health endpoints + optional remote token *(secret)* |
+| `severa.json` | Visma Severa REST credentials for the Hours project picker + upload *(secret)* |
 
 ## config.json — module manifest
 
@@ -147,9 +148,28 @@ History itself is stored at `~/.config/kajo/clipboard/` (`index.json` + `files/`
 
 Any endpoint returning the expected JSON shape works (the author runs a small companion health container on a Raspberry Pi; the tab renders CPU, temperature, disk, and per-service status).
 
+## severa.json — Visma Severa REST *(secret, chmod 600)*
+
+Enables the **Severa project picker + direct upload** in the [[Tabs|Hours]] tab. Without it, Hours works as a plain tracker.
+
+```json
+{
+  "url": "https://api.severa.visma.com/rest-api",
+  "clientId": "…",
+  "clientSecret": "…",
+  "userGuid": "…"
+}
+```
+
+- `clientId` / `clientSecret` — REST **client credentials**, created by a Severa **administrator** under the gear → **Integrations** (needs the REST API upgrade; Business/Platinum/Enterprise editions). Grant the scopes **`projects:read`, `hours:read`, `hours:write`** (add `hours:delete` only if you want to delete rows). Kajo requests these scopes when it fetches a token.
+- `userGuid` — *your* Severa user guid, so the picker and upload scope to you. Find it once from `GET /users` (match your email), or from any of your work-hour rows.
+- `url` — the REST base; the default above is the standard Visma Severa host. Kajo appends `/v1.0/…` itself.
+
+Notes: tokens are cached ~55 min (Severa tokens live 1 h). The picker's project→phase→workType list is **derived from your own recent work-hours** (last 180 days) — the API's `?userGuids=` query filter is silently ignored, but the path sub-resource `GET /users/{guid}/workhours` *is* user-scoped. Uploads round each day×phase bucket **up to the next 30 min** and PATCH the existing row on re-upload (bucket→workhour-guid tracked in `UserDefaults`).
+
 ## Not config files, but related
 
 - **World cities fallback** — without `calendar.json`, built-in defaults apply.
 - **Memes library** — stored at `~/.config/kajo/memes/` (`index.json` + `files/` + `trash/`); images are added from the clipboard inside the tab, not by dropping files.
-- **Hours log** — the work-hour entries are stored at `~/.config/kajo/hours.json` (a JSON array of `{task, start, end}`). No config file; the tab creates and manages it.
+- **Hours log** — the work-hour entries are stored at `~/.config/kajo/hours.json` (a JSON array of `{task, start, end}`, plus optional `projectGuid/projectName/phaseGuid/phaseName/workTypeGuid/workTypeName` when tagged with a Severa phase). No config file; the tab creates and manages it. Which day×phase buckets have been uploaded to Severa is tracked separately in `UserDefaults` (key `hours.uploads.v1`).
 - **Wi-Fi priority toggle** — needs a sudoers rule, not a JSON file; see [[Installation]].
