@@ -152,18 +152,22 @@ Any endpoint returning the expected JSON shape works (the author runs a small co
 
 Enables the **Severa project picker + direct upload** in the [[Tabs|Hours]] tab. Without it, Hours works as a plain tracker.
 
+This file has a typed form in the **Settings window** (gear → Severa), so you can paste the client id / secret and adjust the rounding without editing JSON.
+
 ```json
 {
   "url": "https://api.severa.visma.com/rest-api",
   "clientId": "…",
   "clientSecret": "…",
-  "userGuid": "…"
+  "userGuid": "…",
+  "roundUpMinutes": 30
 }
 ```
 
 - `clientId` / `clientSecret` — REST **client credentials**, created by a Severa **administrator** under the gear → **Integrations** (needs the REST API upgrade; Business/Platinum/Enterprise editions). Grant the scopes **`projects:read`, `hours:read`, `hours:write`** (add `hours:delete` only if you want to delete rows). Kajo requests these scopes when it fetches a token.
 - `userGuid` — *your* Severa user guid, so the picker and upload scope to you. Find it once from `GET /users` (match your email), or from any of your work-hour rows.
 - `url` — the REST base; the default above is the standard Visma Severa host. Kajo appends `/v1.0/…` itself.
+- `roundUpMinutes` *(optional, default 30)* — each uploaded day×phase bucket is rounded **up** to this step (e.g. `30` → next half-hour, `15` → next quarter-hour, `0` → no rounding).
 
 Notes: tokens are cached ~55 min (Severa tokens live 1 h). The picker's project→phase→workType list is **derived from your own recent work-hours** (last 180 days) — the API's `?userGuids=` query filter is silently ignored, but the path sub-resource `GET /users/{guid}/workhours` *is* user-scoped. Uploads round each day×phase bucket **up to the next 30 min** and PATCH the existing row on re-upload (bucket→workhour-guid tracked in `UserDefaults`).
 
