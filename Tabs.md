@@ -79,7 +79,7 @@ A no-frills **work-hour tracker** — a stopwatch with a text label that saves e
 
 Launch it with a hotkey via the Raycast script (`raycast-scripts/kajo-hours.sh`, `open kajo://tab/hours`) — see [[URL Scheme and Automation]].
 
-**SketchyBar indicator** (author's setup, not shipped in the repo) — a Spotify-style bar item that reads `~/.config/kajo/hours.json` (the running entry is the one object with no `end` key) and, while a timer runs, shows a scrolling `task · elapsed` label; when idle it collapses to just a clock icon. Clicking it opens the tab. Plugin polls every 10 s.
+**SketchyBar indicator** (author's setup, not shipped in the repo) — a 3-part bracketed section reading `~/.config/kajo/hours.json`: **`[ 🕐 daily-total | scrolling task | task-timer ]`** (times in `H:MM`). The **daily total** (all of today's entries, the running one counting up) always shows; the middle **task** and right **timer** appear only while a timer runs (running entry = the one object with no `end` key). Clicking any part opens the tab. Plugin polls every 10 s.
 
 ## Optional — need your own backend
 
