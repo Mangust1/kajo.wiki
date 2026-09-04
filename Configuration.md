@@ -160,16 +160,18 @@ This file has a typed form in the **Settings window** (gear → Severa), so you 
   "clientId": "…",
   "clientSecret": "…",
   "userGuid": "…",
-  "roundUpMinutes": 30
+  "roundUpMinutes": 30,
+  "timeZone": "Europe/Helsinki"
 }
 ```
 
-- `clientId` / `clientSecret` — REST **client credentials**, created by a Severa **administrator** under the gear → **Integrations** (needs the REST API upgrade; Business/Platinum/Enterprise editions). Grant the scopes **`projects:read`, `hours:read`, `hours:write`** (add `hours:delete` only if you want to delete rows). Kajo requests these scopes when it fetches a token.
+- `clientId` / `clientSecret` — REST **client credentials**, created by a Severa **administrator** under the gear → **Integrations** (needs the REST API upgrade; Business/Platinum/Enterprise editions). Grant the scopes **`projects:read`, `hours:read`, `hours:write`**. Kajo requests exactly these when it fetches a token — it never deletes anything in Severa, so `hours:delete` is not needed.
 - `userGuid` — *your* Severa user guid, so the picker and upload scope to you. Find it once from `GET /users` (match your email), or from any of your work-hour rows.
 - `url` — the REST base; the default above is the standard Visma Severa host. Kajo appends `/v1.0/…` itself.
 - `roundUpMinutes` *(optional, default 30)* — each uploaded day×phase bucket is rounded **up** to this step (e.g. `30` → next half-hour, `15` → next quarter-hour, `0` → no rounding).
+- `timeZone` *(optional, default `Europe/Helsinki`)* — the **timesheet's** IANA zone. Days are bucketed and `eventDate` is formatted in this zone, not the Mac's, so working from another timezone doesn't re-key already-uploaded days (which would duplicate rows) or slide evening entries onto the next day. Clock times in the log still display local.
 
-Notes: tokens are cached ~55 min (Severa tokens live 1 h). The picker's project→phase→workType list is **derived from your own recent work-hours** (last 180 days) — the API's `?userGuids=` query filter is silently ignored, but the path sub-resource `GET /users/{guid}/workhours` *is* user-scoped. Uploads round each day×phase bucket **up to the next 30 min** and PATCH the existing row on re-upload (bucket→workhour-guid tracked in `UserDefaults`).
+Notes: tokens are cached ~55 min (Severa tokens live 1 h); a 401 drops the cached token and retries once. The picker's project→phase→workType list is **derived from your own recent work-hours** (last 180 days, refreshed at most every 10 min) — the API's `?userGuids=` query filter is silently ignored, but the path sub-resource `GET /users/{guid}/workhours` *is* user-scoped. Uploads round each day×phase bucket **up** and PATCH the existing row on re-upload; the bucket→workhour-guid map lives in `~/.config/kajo/hours-uploads.json` next to the log (0600; migrated automatically from the old `UserDefaults` key on first launch). Failed calls show the HTTP status + body in the tab.
 
 ## Not config files, but related
 

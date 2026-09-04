@@ -34,7 +34,8 @@ The installer checks prerequisites (macOS 14+, Command Line Tools, `swiftc`/`mak
 
 ```sh
 make build      # swiftc -O → Kajo.app in the repo + codesign
-make install    # build + copy to /Applications + lsregister the kajo:// scheme
+make install    # build + replace /Applications/Kajo.app whole + lsregister kajo:// + relaunch
+make check      # headless self-check: -DDEBUG build runs the asserts and exits
 make dev        # parallel "Kajo Dev.app" — own bundle id / kajodev:// scheme /
                 # ~/.config/kajo-dev/ config dir, runs alongside the daily driver
 ```

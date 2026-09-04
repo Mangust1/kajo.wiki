@@ -53,9 +53,17 @@ Calendar access is the full-access EventKit prompt — if you dismissed it, gran
 
 Password managers that mark copies as concealed (`org.nspasteboard.ConcealedType`) get the in-memory secret lane; apps that mark copies transient are skipped entirely. An app that does **neither** is stored like normal text — delete the row via its context menu. Secrets are never written to disk; normal history lives at `~/.config/kajo/clipboard/`.
 
+## Hours tab shows "hours.json was unreadable — moved to hours.json.corrupt-…"
+
+The log failed to decode (truncated write, manual edit gone wrong). Kajo set the file aside instead of starting an empty log over it. Inspect `~/.config/kajo/hours.json.corrupt-<ts>`, fix the JSON, and move it back to `hours.json` (Kajo now writes atomically, so this should be rare).
+
+## Hours day header shows a ⚠
+
+One or more Severa rows uploaded from that day no longer match the log (the nest was re-assigned, moved or deleted after upload). Kajo won't touch those rows — hover the ⚠ for which ones, correct them in Severa, then choose **Forget** from the ⚠ menu.
+
 ## Debugging the URL pipeline
 
-Every `kajo://tab/...` invocation appends the parsed tab name to `/tmp/kajo.log`, and the URL-cleaner logic can be exercised without the UI:
+The URL-cleaner logic can be exercised without the UI (the old `/tmp/kajo.log` debug trace is gone — it grew unbounded and was world-readable):
 
 ```sh
 /Applications/Kajo.app/Contents/MacOS/Kajo --clean-url "<url>"
