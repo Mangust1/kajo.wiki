@@ -25,7 +25,7 @@ Either way the window re-fits itself to its screen on show and on display change
 | ⌥⌫ | Ctrl+W | delete word |
 | ⌘← / ⌘→ | Home / End | line start/end — *not* Ctrl+A/E, because Ctrl+A is the usual tmux prefix |
 | ⌘⌫ | Ctrl+U | delete to line start |
-| ⌘+ / ⌘= / ⌘− / ⌘0 | — | font zoom in / out / reset (per session) |
+| ⌘+ / ⌘= / ⌘− / ⌘0 | — | font zoom in / out / reset (per session); matches the typed character, so ⌘⇧0 works as `=` on Nordic layouts |
 | drag & drop files | shell-quoted paths | screenshots, PDFs… straight into a prompt |
 
 Option stays a **character key** (Nordic layouts need it for `{ } [ ] | \ @ $`), so Claude's Option+letter shortcuts (⌥P/⌥T/⌥O) are off; SwiftTerm's ⌘⌥O toggles Option-as-Meta if you want them temporarily. Vim editing is Claude Code's own (`/config` → Editor mode).
