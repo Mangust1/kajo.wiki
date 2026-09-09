@@ -25,6 +25,7 @@ Either way the window re-fits itself to its screen on show and on display change
 | ⌥⌫ | Ctrl+W | delete word |
 | ⌘← / ⌘→ | Home / End | line start/end — *not* Ctrl+A/E, because Ctrl+A is the usual tmux prefix |
 | ⌘⌫ | Ctrl+U | delete to line start |
+| ⌘+ / ⌘= / ⌘− / ⌘0 | — | font zoom in / out / reset (per session) |
 | drag & drop files | shell-quoted paths | screenshots, PDFs… straight into a prompt |
 
 Option stays a **character key** (Nordic layouts need it for `{ } [ ] | \ @ $`), so Claude's Option+letter shortcuts (⌥P/⌥T/⌥O) are off; SwiftTerm's ⌘⌥O toggles Option-as-Meta if you want them temporarily. Vim editing is Claude Code's own (`/config` → Editor mode).
@@ -38,6 +39,14 @@ Gruvbox dark on `#1d2021`, kitty's "Gruvbox Dark" 16-colour palette, Iosevka NFM
   "width": 0.8, "height": 0.5, "topGap": 40,
   "font": "Iosevka NFM", "fontSize": 11, "borderWidth": 2, "pinToSpace": false }
 ```
+
+## Feeding it from outside
+
+`kajo://terminal/send?text=…[&enter=1][&show=1]` types text into whatever runs inside (URL-encode it); `kajo://terminal/paste` does the same with the clipboard. Both work headless — handy for Raycast scripts that hand a prompt to Claude Code.
+
+## "Is Claude done?" dots in SketchyBar
+
+Not part of Kajo, but built for this terminal: two SketchyBar items (`claude_personal`, `claude_work`) coloured by Claude Code **hooks** — yellow while working, green when it stopped and waits for you, orange when it needs attention, grey when idle. `plugins/claude_state.sh <personal|work> <busy|done|attention|idle>` is called from `UserPromptSubmit` / `Stop` / `Notification` / `SessionEnd` hooks in each Claude config dir (`~/.claude` and `~/.claude-work`). Hooks load at session start. Clicking a dot summons the terminal.
 
 ## Hotkey
 

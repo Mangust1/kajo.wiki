@@ -25,7 +25,9 @@ No panel is shown for these — they act on the clipboard directly:
 | Route | What it does |
 |---|---|
 | `kajo://terminal` | Toggle the **drop-down terminal window** (see [[Terminal]]) on the current Space/screen; hides on focus loss. |
-| `kajo://terminal/repin` | Re-place the terminal on the *current* Space/screen. |
+| `kajo://terminal/repin` | Re-place the terminal on the *current* Space/screen (pinned mode). |
+| `kajo://terminal/send?text=…` | Type `text` into the running program (URL-encoded). Add `&enter=1` to press Return, `&show=1` to also bring the window up. Headless otherwise — e.g. a Raycast script that feeds a prompt to Claude Code. |
+| `kajo://terminal/paste` | Same, with the clipboard's text (`?enter=1&show=1` accepted). |
 | `kajo://clip/prev` | Puts the **previous** clipboard item back on the pasteboard and floats it to the top — press again to ping-pong between your two latest copies. |
 | `kajo://clip/clean` | **URL cleaner:** strips tracking parameters from the URL on the clipboard and writes the clean version back (it also lands in history as a new item). Shows a transient HUD: *URL cleaned* / *already clean* / *not a URL*. |
 
