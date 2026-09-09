@@ -2,6 +2,7 @@
 
 - [[Installation]]
 - [[Tabs]]
+- [[Terminal]]
 - [[Configuration]]
 - [[URL Scheme and Automation]]
 - [[Troubleshooting]]

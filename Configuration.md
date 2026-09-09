@@ -23,6 +23,8 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 | `unifi.json` | UniFi controller endpoint + credentials *(secret)* |
 | `ha.json` | Home Assistant URL + token + entity list *(secret)* |
 | `pi.json` | Pi health endpoints + optional remote token *(secret)* |
+| `terminal.json` | Drop-down terminal: `command`, `width`/`height` (screen fractions), `topGap` px, `font`, `fontSize`, `borderWidth` — see [[Terminal]] |
+| `terminal.sh` | Default terminal command when present (`chmod +x`); the example attaches a persistent tmux session |
 | `severa.json` | Visma Severa REST credentials for the Hours project picker + upload *(secret)* |
 
 ## config.json — module manifest

@@ -13,7 +13,8 @@
 ## At a glance
 
 - **16 tabs** — 11 work for anyone out of the box, 5 optional ones expect your own backend (UniFi, Home Assistant, a Pi health endpoint, VPN clients, a local LLM server). Unconfigured tabs just show a "No config" hint.
-- **Pure `swiftc` + Makefile** — no Xcode project. Source is split per-tab across `Sources/*.swift` (one file per tab + Theme/Config/Panel/App infra); `main.swift` holds only the bootstrap/entry. The Makefile globs `Sources/*.swift`.
+- **Terminal window** (v0.27) — quake-style drop-down terminal (`kajo://terminal`) that follows you to the active Space (or pins to one, optionally), runs your own command (default: attach a persistent tmux session), pastes clipboard images into Claude Code with ⌘V. See [[Terminal]].
+- **SwiftPM + Makefile** — no Xcode project. `Package.swift` declares the one dependency ([SwiftTerm](https://github.com/migueldeicaza/SwiftTerm), for the terminal window); `make` wraps `swift build`. Source is split per-tab across `Sources/*.swift` (one file per tab + Theme/Config/Panel/App infra); `main.swift` holds only the bootstrap/entry. The Makefile globs `Sources/*.swift`.
 - **`LSUIElement` agent** — no dock icon; lives behind a menu-bar icon and the `kajo://` URL scheme.
 - **Gruvbox everywhere** — explicit palette, translucent `NSVisualEffectView` panel, quake-style vsync-synced slide animation.
 - **Config-driven** — everything personal lives in optional JSON files under `~/.config/kajo/`; the app ships sane defaults.
@@ -24,6 +25,7 @@
 |---|---|
 | [[Installation]] | Prereqs, code signing, `make` targets, launch triggers, LaunchAgent, first-run permissions |
 | [[Tabs]] | In-depth overview of all 16 tabs |
+| [[Terminal]] | The drop-down terminal window (`kajo://terminal`) — Space-pinned, Claude-Code-friendly |
 | [[Configuration]] | Full reference for every `~/.config/kajo/*.json` file, with examples |
 | [[URL Scheme and Automation]] | Every `kajo://` route, headless clipboard actions, Raycast script commands, CLI flags |
 | [[Troubleshooting]] | Signing/TCC gotchas, common pitfalls, debugging tips |

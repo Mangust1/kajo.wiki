@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - **macOS 14+**
-- **Xcode Command Line Tools** — `xcode-select --install` (just `swiftc` and `make`; no Xcode needed)
+- **Xcode Command Line Tools** — `xcode-select --install` (gives `swift build` and `make`; no Xcode app needed). Swift 5.9+ toolchain.
 - **Optional:** [`blueutil`](https://github.com/toy/blueutil) via Homebrew — only for Bluetooth connect/disconnect buttons in the Sound tab
 
 ## Code signing (read this first)
@@ -28,12 +28,12 @@ TCC grants now survive rebuilds, because the designated requirement stays stable
 ./install.sh --adhoc         # ad-hoc sign; simplest, but re-approve TCC each rebuild
 ```
 
-The installer checks prerequisites (macOS 14+, Command Line Tools, `swiftc`/`make`), sorts out the signing identity (detects an existing `Kajo Self-Signed` cert, or creates one with `--self-signed`, or falls back to ad-hoc), runs `make install`, and prints next steps. It's the hands-off equivalent of the manual steps below.
+The installer checks prerequisites (macOS 14+, Command Line Tools, `swift`/`make`), sorts out the signing identity (detects an existing `Kajo Self-Signed` cert, or creates one with `--self-signed`, or falls back to ad-hoc), runs `make install`, and prints next steps. It's the hands-off equivalent of the manual steps below.
 
 ## Build & install (manual)
 
 ```sh
-make build      # swiftc -O → Kajo.app in the repo + codesign
+make build      # swift build -c release → Kajo.app in the repo + codesign (first build fetches SwiftTerm, ~1 min)
 make install    # build + replace /Applications/Kajo.app whole + lsregister kajo:// + relaunch
 make check      # headless self-check: -DDEBUG build runs the asserts and exits
 make dev        # parallel "Kajo Dev.app" — own bundle id / kajodev:// scheme /

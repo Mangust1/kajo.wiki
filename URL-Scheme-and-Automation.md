@@ -24,6 +24,8 @@ No panel is shown for these — they act on the clipboard directly:
 
 | Route | What it does |
 |---|---|
+| `kajo://terminal` | Toggle the **drop-down terminal window** (see [[Terminal]]) on the current Space/screen; hides on focus loss. |
+| `kajo://terminal/repin` | Re-place the terminal on the *current* Space/screen. |
 | `kajo://clip/prev` | Puts the **previous** clipboard item back on the pasteboard and floats it to the top — press again to ping-pong between your two latest copies. |
 | `kajo://clip/clean` | **URL cleaner:** strips tracking parameters from the URL on the clipboard and writes the clean version back (it also lands in history as a new item). Shows a transient HUD: *URL cleaned* / *already clean* / *not a URL*. |
 
@@ -44,6 +46,7 @@ The repo ships ready-made Script Commands in **`raycast-scripts/`**:
 | `kajo-clipboard.sh` | `open "kajo://tab/clipboard"` — summon clipboard history |
 | `kajo-currency.sh` | `open "kajo://tab/currency"` — summon the currency converter |
 | `kajo-hours.sh` | `open "kajo://tab/hours"` — summon the work-hour tracker |
+| `kajo-terminal.sh` | `open -g "kajo://terminal"` — toggle the drop-down terminal (bind e.g. ⌃⌥⇧' to it) |
 | `kajo-paste-previous.sh` | `open -g "kajo://clip/prev"` |
 | `kajo-clean-url.sh` | `open -g "kajo://clip/clean"` |
 | `kajo-clipboard-to-thor.sh` | `kdeconnect-cli --send-clipboard` directly (current clipboard → paired Android device; Kajo not involved) |
