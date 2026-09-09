@@ -11,6 +11,8 @@ World clocks for your configured cities with **live weather from Open-Meteo** (n
 Simple countdown timer, defaults to 25 min (pomodoro). The last-used duration persists across launches.
 
 ### 🎵 Now Playing (`music`)
+
+> Since v0.27.1 the tab also follows Spotify's `com.spotify.client.PlaybackStateChanged` notification and pulls cover art from the iTunes Search API, so it keeps working when macOS denies AppleScript to Spotify (controls still need the Automation grant).
 Spotify transport: current track, play/pause, next/previous. Uses AppleScript automation (macOS locked down MediaRemote, so it's per-player; Spotify doesn't expose "next track" metadata). Needs the Automation → Spotify permission.
 
 ### 🔊 Sound (`sound`)
