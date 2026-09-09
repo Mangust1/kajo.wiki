@@ -39,6 +39,7 @@ CoreWLAN scanning requires the **Location** permission — approve the prompt (o
 ## Now Playing is empty
 
 - Approve **Automation → Spotify** when prompted.
+- **`-1743 Not authorised` with NO prompt, for every app** (also `osascript` from a terminal): a staged Spotify auto-update in `~/Library/Application Support/Spotify/PersistentCache/Update/temp/Spotify.app` leaves two bundles with the same id and tccd refuses to attribute the target (`/usr/bin/log show --predicate 'process == "tccd"'` says `unable to create attribution chain`). Quit and relaunch Spotify; the update applies and AppleScript works again. Until then the tab still shows the track via Spotify's playback notification, only the buttons are dead.
 - macOS no longer exposes system-wide MediaRemote to third parties, so the tab drives Spotify specifically via AppleScript. Other players aren't picked up.
 
 ## Upcoming events list is empty
