@@ -25,6 +25,7 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 | `pi.json` | Pi health endpoints + optional remote token *(secret)* |
 | `terminal.json` | Drop-down terminal: `command`, `width`/`height` (screen fractions), `topGap` px, `font`, `fontSize`, `borderWidth`, `pinToSpace` — see [[Terminal]] |
 | `terminal.sh` | Default terminal command when present (`chmod +x`); the example attaches a persistent tmux session |
+| `vpn.json` | OpenVPN `profile` for the VPN tab's switch + `vpnBin` path (see section below) |
 | `severa.json` | Visma Severa REST credentials for the Hours project picker + upload *(secret)* |
 
 ## config.json — module manifest
@@ -181,3 +182,12 @@ Notes: tokens are cached ~55 min (Severa tokens live 1 h); a 401 drops the cache
 - **Memes library** — stored at `~/.config/kajo/memes/` (`index.json` + `files/` + `trash/`); images are added from the clipboard inside the tab, not by dropping files.
 - **Hours log** — the work-hour entries are stored at `~/.config/kajo/hours.json` (a JSON array of `{task, start, end}`, plus optional `projectGuid/projectName/phaseGuid/phaseName/workTypeGuid/workTypeName` when tagged with a Severa phase). No config file; the tab creates and manages it. Which day×phase buckets have been uploaded to Severa is tracked separately in `UserDefaults` (key `hours.uploads.v1`).
 - **Wi-Fi priority toggle** — needs a sudoers rule, not a JSON file; see [[Installation]].
+
+## `vpn.json`
+
+```json
+{ "profile": "weare", "vpnBin": "~/bin/vpn" }
+```
+
+`profile` = which `~/.config/vpn/<profile>.ovpn` the VPN tab's OpenVPN switch connects; `vpnBin` = where the `vpn` CLI lives. See the VPN tab in [[Tabs]] for the one-time `vpn install` step.
+
