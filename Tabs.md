@@ -101,7 +101,7 @@ Health dashboard for a home server: expects a small JSON health endpoint (CPU, t
 Shows active VPN connections — **Twingate, NordVPN** — via `utun` interfaces + running processes, plus two **controllable** rows with a real on/off switch:
 
 - **Tailscale** — via `tailscale up --accept-dns=false` / `down`.
-- **OpenVPN · <profile>** — via the [`vpn` CLI](https://github.com/Mangust1/dotfiles/blob/main/bin/bin/vpn): openvpn (Homebrew 2.7) runs as a root LaunchDaemon in `--management-hold`, and the CLI talks to its unix management socket, so Kajo never needs sudo. Flipping the switch on = `vpn connect <profile>`: for SAML/WEB_AUTH profiles (OpenVPN Access Server SSO) the login page opens in your browser and the row shows a spinner until the server reports CONNECTED. Off = `vpn down` (SIGTERM; launchd restarts the daemon back into hold). One-time setup per profile: drop the `.ovpn` into `~/.config/vpn/`, run `vpn install <profile>` (asks for sudo once), pick it in `vpn.json`.
+- **OpenVPN · <profile>** — via the [`vpn` CLI](https://github.com/Mangust1/vpn-cli): openvpn (Homebrew 2.7) runs as a root LaunchDaemon in `--management-hold`, and the CLI talks to its unix management socket, so Kajo never needs sudo. Flipping the switch on = `vpn connect <profile>`: for SAML/WEB_AUTH profiles (OpenVPN Access Server SSO) the login page opens in your browser and the row shows a spinner until the server reports CONNECTED. Off = `vpn down` (SIGTERM; launchd restarts the daemon back into hold). One-time setup per profile: drop the `.ovpn` into `~/.config/vpn/`, run `vpn install <profile>` (asks for sudo once), pick it in `vpn.json`.
 
 Tailscale is detected via its CLI so its 100.64/10 address doesn't confuse the Twingate heuristic.
 
