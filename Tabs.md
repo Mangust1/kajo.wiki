@@ -97,6 +97,10 @@ Home Assistant quick controls for a hand-picked entity list — toggle lights an
 ### 🍓 Pi (`pi`)
 Health dashboard for a home server: expects a small JSON health endpoint (CPU, temperature, disk, per-service status) on your LAN. Optionally falls back to a **remote snapshot URL** (e.g. behind a CDN with a token header) when you're away — LAN is tried first with a short timeout.
 
+**Power draw.** If the endpoint returns `host.power_w`, the tab renders it as a bolt pill. It is shown as `~4.6 W` — the tilde is deliberate, because on a Raspberry Pi 4 there is no power sensor to read. The PMIC ADC that `vcgencmd pmic_read_adc` queries is Pi 5 only, so the reference health container interpolates watts from CPU load between `POWER_IDLE_W` and `POWER_MAX_W` (defaulting to 2.7 W and 6.5 W). Both are environment variables, so if you put a metering plug on the machine you can calibrate them against it. The model only holds while nothing is drawing from USB. Omit the field and the pill simply doesn't appear.
+
+**Per-service status.** Containers show `healthy` only when a `HEALTHCHECK` is defined for them; otherwise the tab falls back to the plain run state. That distinction matters — `running` means the process exists, while `healthy` means it answered a probe, so a wedged service can sit at `running` indefinitely. Some images can't be probed at all: a distroless image has no shell for Docker to exec, and a scheduled job with no server has nothing to answer.
+
 ### 🔒 VPN (`vpn`)
 Shows active VPN connections — **Twingate, NordVPN** — via `utun` interfaces + running processes, plus two **controllable** rows with a real on/off switch:
 
