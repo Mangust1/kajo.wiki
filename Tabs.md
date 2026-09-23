@@ -13,7 +13,9 @@ Simple countdown timer, defaults to 25 min (pomodoro). The last-used duration pe
 ### 🎵 Now Playing (`music`)
 
 > Since v0.27.1 the tab also follows Spotify's `com.spotify.client.PlaybackStateChanged` notification and pulls cover art from the iTunes Search API, so it keeps working when macOS denies AppleScript to Spotify (controls still need the Automation grant).
-Spotify transport: current track, play/pause, next/previous. Uses AppleScript automation (macOS locked down MediaRemote, so it's per-player; Spotify doesn't expose "next track" metadata). Needs the Automation → Spotify permission.
+Spotify transport: current track, elapsed / total time, progress bar, play/pause, next/previous. Uses AppleScript automation (macOS locked down MediaRemote, so it's per-player; Spotify doesn't expose "next track" metadata). Needs the Automation → Spotify permission.
+
+Position is extrapolated locally between reports, so the bar and clock keep moving even when the only source is Spotify's notification. If AppleEvents are refused while Spotify is running (the self-update case in [Troubleshooting](Troubleshooting#now-playing-is-empty)), the controls are replaced by a **Restart Spotify** button.
 
 ### 🔊 Sound (`sound`)
 Output device picker, volume slider, and Bluetooth audio device connect/disconnect (via `blueutil`). Handles devices that expose volume only on channels 1/2 (Bluetooth/DACs/aggregates) instead of a main element.
