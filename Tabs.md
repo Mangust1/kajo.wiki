@@ -96,6 +96,8 @@ UniFi controller health: WAN status, ISP up/down, device/client counts. Polls `s
 ### 🏠 Home (`home`)
 Home Assistant quick controls for a hand-picked entity list — toggle lights and switches, lock/unlock locks, view climate/sensor states. Long-lived access token + REST API, 5 s poll.
 
+**Certificate warning.** The tab reads the not-after date of the server's TLS certificate on every connection (observation only — trust evaluation is untouched). Inside 14 days of expiry a yellow row appears above the controls, `HA certificate expires in N days (d MMM)`; once past, it turns red and the tab shows it next to the "unreachable" hint, since an expired certificate is exactly what makes the tab go dark. Added after a Let's Encrypt renewal silently stalled for a month.
+
 ### 🍓 Pi (`pi`)
 Health dashboard for a home server: expects a small JSON health endpoint (CPU, temperature, disk, per-service status) on your LAN. Optionally falls back to a **remote snapshot URL** (e.g. behind a CDN with a token header) when you're away — LAN is tried first with a short timeout.
 
