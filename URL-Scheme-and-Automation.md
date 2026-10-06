@@ -18,6 +18,16 @@ Tab names: `calendar` `timer` `music` `sound` `power` `network` `unifi` `vpn` `h
 - An unknown name just toggles the panel on its last tab.
 - Dismissing the panel returns focus to the app you came from.
 
+## Scratch notepad and file viewer
+
+```sh
+open "kajo://scratch"          # toggle the always-on-top scratch notepad (~/.config/kajo/scratch.txt, autosaved)
+open -a Kajo plan.log          # open a text file in a floating viewer
+```
+
+- **Scratch** (v0.29) — small floating plain-text window; toggles open/hidden, remembers its frame, autosaves 0.5 s after edits, on hide and on quit.
+- **File viewer** (v0.30) — Kajo registers as an *Open with…* target (alternate handler) for plain-text and log files, e.g. a browser download. Each file opens in its own Scratch-looking floating window with ANSI escape codes stripped (Terraform plan logs become readable). Editable for trimming, but never saved; ⌘W closes.
+
 ## Headless clipboard actions
 
 No panel is shown for these — they act on the clipboard directly:
