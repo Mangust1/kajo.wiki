@@ -22,11 +22,11 @@ Tab names: `calendar` `timer` `music` `sound` `power` `network` `unifi` `vpn` `h
 
 ```sh
 open "kajo://scratch"          # toggle the always-on-top scratch notepad (~/.config/kajo/scratch.txt, autosaved)
-open -a Kajo plan.log          # open a text file in a floating viewer
+open -a "Kajo Viewer" plan.log  # open a text file in Kajo Viewer
 ```
 
 - **Scratch** (v0.29) — small floating plain-text window; toggles open/hidden, remembers its frame, autosaves 0.5 s after edits, on hide and on quit.
-- **File viewer** (v0.30) — Kajo registers as an *Open with…* target (alternate handler) for plain-text and log files, e.g. a browser download. Each file opens in its own Scratch-looking floating window with ANSI escape codes stripped (Terraform plan logs become readable). Editable for trimming, but never saved; ⌘W closes.
+- **Kajo Viewer.app** (v0.31) — a second bundle built from the same binary and installed next to Kajo. It is an *Open with…* target (alternate handler) for plain-text and log files, e.g. a browser download. Each file opens in its own Scratch-looking window with ANSI escape codes stripped (Terraform plan logs become readable). Editable for trimming, but never saved; ⌘W closes, the app quits with its last window. It is a regular app on purpose: Kajo itself is hidden from Cmd+Tab and per-app switcher blacklists (AltTab), the viewer should not be.
 
 ## Headless clipboard actions
 
