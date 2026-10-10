@@ -34,12 +34,14 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 {
   "enabledModules": ["calendar", "timer", "music", "sound", "power", "network",
                      "unifi", "vpn", "home", "pi", "ai", "system", "memes", "clipboard", "hours"],
-  "menuBarIcon": true
+  "menuBarIcon": true,
+  "notchHover": true
 }
 ```
 
 - `enabledModules` — which tabs show in the rail. Names match `kajo://tab/<name>`. **Omit the file → all modules enabled.**
 - `menuBarIcon` — `false` hides the built-in NSStatusItem (e.g. if you summon Kajo purely via sketchybar/hotkeys).
+- `notchHover` — `false` turns off the hover peek (the row of tab icons that appears when the mouse enters the notch, or the 10 pt top-centre strip of a notchless screen). Default `true`. Also in Settings → General.
 
 ## calendar.json — clocks & weather
 

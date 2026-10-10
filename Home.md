@@ -17,7 +17,8 @@
 - **Scratch + Kajo Viewer** (v0.29/v0.31) — `kajo://scratch` toggles a floating autosaved notepad; the separate **Kajo Viewer.app** (same binary, own bundle id so it shows in Cmd+Tab/AltTab) is an *Open with…* target for plain-text files, ANSI codes stripped, never saved. See [[URL Scheme and Automation]].
 - **SwiftPM + Makefile** — no Xcode project. `Package.swift` declares the one dependency ([SwiftTerm](https://github.com/migueldeicaza/SwiftTerm), for the terminal window); `make` wraps `swift build`. Source is split per-tab across `Sources/*.swift` (one file per tab + Theme/Config/Panel/App infra); `main.swift` holds only the bootstrap/entry. The Makefile globs `Sources/*.swift`.
 - **`LSUIElement` agent** — no dock icon; lives behind a menu-bar icon and the `kajo://` URL scheme.
-- **Gruvbox everywhere** — explicit palette, translucent `NSVisualEffectView` panel, quake-style vsync-synced slide animation.
+- **Notch island** (v0.32) — the panel springs out of the MacBook notch, Dynamic Island style: black neck fused with the hardware notch, blurred Gruvbox body below; on a notchless display it grows from the top centre of the menu bar. Hovering the notch peeks a row of tab icons, click one to open that tab (`notchHover` in `config.json` / Settings → General turns the peek off).
+- **Gruvbox everywhere** — explicit palette, translucent `NSVisualEffectView` body.
 - **Config-driven** — everything personal lives in optional JSON files under `~/.config/kajo/`; the app ships sane defaults.
 
 ## Wiki contents
