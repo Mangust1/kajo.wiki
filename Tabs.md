@@ -23,7 +23,7 @@ Output device picker, volume slider, and Bluetooth audio device connect/disconne
 Connected Bluetooth audio devices also show **battery levels** under the device name — AirPods report Left / Right / Case, other headphones a single %. Levels come from `system_profiler SPBluetoothDataType -json` (built-in, no extra tooling), matched to devices by MAC address. Fetched once when the Sound tab opens (~1s, in the background), so the device list appears instantly and battery fills in a moment later.
 
 ### 🔋 Power (`power`)
-Battery status at 1 s resolution: charge, health, cycle count, charging wattage, time estimates — read from IOKit power sources + SMC smart-battery keys.
+Battery status at 1 s resolution: charge, health, cycle count, charging wattage, time estimates — read from IOKit power sources + SMC smart-battery keys. On battery the draining figure comes live from the SMC (`PPBR`); the smart-battery amperage only refreshes every 60 s.
 
 ### 📶 Network (`network`)
 Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location permission; scans throttled to 25 s, ⟳ forces a rescan) — it lists your **saved/known** networks, and falls back to **all** networks in range (with an "all in range" hint) when none of your saved ones are around — and an optional **service-priority toggle** to flip Wi-Fi first/last in the service order (needs the sudoers rule from [[Installation]]). The **Wi-Fi IP** (en0), **LAN IP** (first wired/Ethernet service with an address — only shown when a cable's in), and **Public IP** rows each have a copy button (📄 → ✓ on copy).
