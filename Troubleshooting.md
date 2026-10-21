@@ -42,6 +42,21 @@ CoreWLAN scanning requires the **Location** permission — approve the prompt (o
 - **`-1743 Not authorised` with NO prompt, for every app** (also `osascript` from a terminal): Spotify has updated itself while running. tccd then refuses to attribute the target (`/usr/bin/log show --predicate 'process == "tccd"'` says `unable to create attribution chain`) because the running binary no longer matches the bundle on disk. Two ways it shows up: a staged update in `~/Library/Application Support/Spotify/PersistentCache/Update/temp/Spotify.app` (two bundles, same id), or an already-applied one — `lsappinfo info -only version com.spotify.client` reports an older version than `/Applications/Spotify.app/Contents/Info.plist`, and the bundle's mtimes read `1 Jan 1980` (written from an archive). Either way the fix is to quit and relaunch Spotify. Since v0.28.3 the tab detects this (the AppleScript returns `ERR-1743` while Spotify is running) and swaps the controls for a notice with a **Restart Spotify** button; track, time and progress keep working meanwhile from Spotify's playback notification.
 - macOS no longer exposes system-wide MediaRemote to third parties, so the tab drives Spotify specifically via AppleScript. Other players aren't picked up.
 
+## spotifyd source
+
+For `"musicSource": "spotifyd"` (setup in [[Tabs]] → Now Playing).
+
+- **spotifyd ignores its config file.** On macOS it reads `~/Library/Application Support/spotifyd/spotifyd.conf`, not `~/.config/spotifyd/spotifyd.conf`. A hook that never runs, or the wrong device name, usually means the file is in the wrong place.
+- **`spotifyd authenticate` fails or opens the wrong page.** Its OAuth callback listens on port 8000 by default; if something else already holds 8000 (a local LLM server, a dev server), run `spotifyd authenticate --oauth-port <free port>`. Kajo's own Spotify login uses 127.0.0.1:8899, which must match the redirect URI in your Spotify developer app exactly.
+- **"Nothing playing" while music plays.** The hook isn't writing `~/.config/kajo/spotifyd-state.json`: check `on_song_change_hook` is an absolute path to an executable script, and that the script writes a temp file and `mv`s it (Kajo watches the directory; an in-place write may not fire the watcher).
+- **"device … not found (is spotifyd running?)".** `spotifyDevice` doesn't match spotifyd's `device_name`, or the service is stopped (`brew services list`).
+- **spotifyd doesn't follow a change of the macOS output device** (e.g. headphones connecting): released spotifyd (0.4.2) doesn't. Following the default output needs a spotifyd built with upstream PR #1431 until that lands in a release.
+- **Playlists say *Reconnect Spotify*, or the menu says *Reconnect to edit playlists*.** The stored token predates the scopes a newer feature needs (playlist reading since 0.39, editing since 0.43). Press it and log in again; nothing else changes.
+- **Search shows at most 10 of each type.** Spotify caps search at 10 results per type for development-mode apps (since February 2026); *Show all* only reveals the rest of those 10.
+- **No real "remove from queue".** The Web API has no queue-delete call. Kajo hides the row and skips the track once when it starts; it may be audible for a split second and Spotify's own apps still list it.
+- **No Liked Songs.** The play endpoint only accepts albums, artists and playlists as contexts, so Liked Songs can't be played as a list from Kajo.
+- **A LAN speaker refuses the sign-in.** The *On your network* sign-in sends spotifyd's stored login as a credentials blob. Speakers whose zeroconf `getInfo` advertises `tokenType` `accesstoken` expect an OAuth access token instead and may refuse the blob; start them once from a Spotify app, after which they appear in the regular device list. *needs spotifyd login* means `~/Library/Caches/spotifyd/oauth/credentials.json` is missing: run `spotifyd authenticate`.
+
 ## Upcoming events list is empty
 
 Calendar access is the full-access EventKit prompt — if you dismissed it, grant it in System Settings → Privacy & Security → Calendars.

@@ -55,6 +55,8 @@ The repo ships ready-made Script Commands in **`raycast-scripts/`**:
 
 | Script | Runs |
 |---|---|
+| `kajo-music.sh` | `open "kajo://tab/music"` — summon Now Playing |
+| `kajo-scratch.sh` | `open -g "kajo://scratch"` — toggle the Scratch notepad |
 | `kajo-clipboard.sh` | `open "kajo://tab/clipboard"` — summon clipboard history |
 | `kajo-currency.sh` | `open "kajo://tab/currency"` — summon the currency converter |
 | `kajo-hours.sh` | `open "kajo://tab/hours"` — summon the work-hour tracker |
@@ -83,3 +85,15 @@ sketchybar --set clock   click_script="open 'kajo://tab/calendar'"
 sketchybar --set battery click_script="open 'kajo://tab/power'"
 sketchybar --set volume  click_script="open 'kajo://tab/sound'"
 ```
+
+### Now playing in SketchyBar (spotifyd source)
+
+With `"musicSource": "spotifyd"` the state file `~/.config/kajo/spotifyd-state.json` is the shared source: spotifyd's hook writes the player events into it, and Kajo adds `ARTIST` + `ARTIST_TRACK_ID` once its Web API lookup finds the artist (spotifyd exports none). Both then fire the custom SketchyBar event `spotifyd_change` (Kajo only when `/opt/homebrew/bin/sketchybar` exists). Subscribe an item to it and read the file:
+
+```sh
+sketchybar --add event spotifyd_change
+sketchybar --subscribe music spotifyd_change
+sketchybar --set music click_script="open 'kajo://tab/music'"
+```
+
+In the item's script, show `ARTIST` only when `ARTIST_TRACK_ID` equals `TRACK_ID` (otherwise it belongs to the previous track), and use `_playing` for the play state. The example hook is `config-examples/spotifyd-onevent.sh`.

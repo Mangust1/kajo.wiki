@@ -35,13 +35,19 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
   "enabledModules": ["calendar", "timer", "music", "sound", "power", "network",
                      "unifi", "vpn", "home", "pi", "ai", "system", "memes", "clipboard", "hours"],
   "menuBarIcon": true,
-  "notchHover": true
+  "notchHover": true,
+  "musicSource": "spotify",
+  "spotifyClientID": "",
+  "spotifyDevice": "MacBook"
 }
 ```
 
 - `enabledModules` — which tabs show in the rail. Names match `kajo://tab/<name>`. **Omit the file → all modules enabled.**
 - `menuBarIcon` — `false` hides the built-in NSStatusItem (e.g. if you summon Kajo purely via sketchybar/hotkeys).
 - `islandEars` — `false` hides the live widgets on the collapsed island (Claude state, Hours, now playing). Default `true`. Also in Settings → General.
+- `musicSource` — `"spotify"` (default: Spotify.app via AppleScript) or `"spotifyd"` (a headless spotifyd Connect player, now playing from `spotifyd-state.json`, controls via the Spotify Web API). See [[Tabs]] → Now Playing.
+- `spotifyClientID` — client ID of your own Spotify developer app (redirect URI `http://127.0.0.1:8899/callback`; PKCE, no secret). Empty = the tab asks for it. spotifyd source only.
+- `spotifyDevice` — the Connect device name play transfers to; must match spotifyd's `device_name`. Default `"MacBook"`.
 - `notchHover` — `false` turns off the hover peek (the row of tab icons that appears when the mouse enters the notch, or the 10 pt top-centre strip of a notchless screen). Default `true`. Also in Settings → General.
 
 ## calendar.json — clocks & weather
@@ -189,7 +195,7 @@ Notes: tokens are cached ~55 min (Severa tokens live 1 h); a 401 drops the cache
 ## `vpn.json`
 
 ```json
-{ "profile": "weare", "vpnBin": "~/bin/vpn" }
+{ "profile": "work", "vpnBin": "~/bin/vpn" }
 ```
 
 `profile` = which `~/.config/vpn/<profile>.ovpn` the VPN tab's OpenVPN switch connects; `vpnBin` = where the `vpn` CLI lives. See the VPN tab in [[Tabs]] for the one-time `vpn install` step.
