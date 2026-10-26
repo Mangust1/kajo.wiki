@@ -106,8 +106,8 @@ History itself is stored at `~/.config/kajo/clipboard/` (`index.json` + `files/`
 ```
 
 - Each entry is a `code` + a `flag` emoji shown in the row.
-- **EUR is the base** (Frankfurter's rates are EUR-relative) and is always forced first, regardless of order — it's re-inserted if you omit it.
-- Codes must be ones Frankfurter serves (ECB majors + THB, MYR, SGD, …; no crypto). See the supported list at `https://api.frankfurter.app/currencies`.
+- **EUR is the base** (rates are fetched EUR-relative) and is always forced first, regardless of order — it's re-inserted if you omit it.
+- Codes must be ones ExchangeRate-API serves (~160 ISO codes incl. VND; no crypto). See the supported list at `https://www.exchangerate-api.com/docs/supported-currencies`.
 - Omit the file → defaults to EUR / GBP / THB / MYR.
 
 ## unifi.json — UniFi controller *(secret, chmod 600)*
