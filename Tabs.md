@@ -44,6 +44,8 @@ How it reads the file: `start` = playing, `pause` = paused, `stop` / `sessiondis
 
 Everything below needs the token.
 
+**Copy the playing track** — right-click the cover or the title for *Copy Spotify link* (`open.spotify.com/track/…`; spotifyd and Spotify app sources, v0.44.3).
+
 **Up next** — the queue under the controls (the whole list `GET /me/player/queue` returns, up to ~20): thumbnail, title over artist (episodes show the podcast), scrolling in the space left below the controls. Refreshed when the tab opens and about 2 s after each track change while it is open; no background polling. Click a row to skip ahead to it (one *next* per row, the Web API has no "play this queue item" call). Right-click:
 - *Play next* — adds it to the user queue (`POST /me/player/queue`); it also stays at its old position, the API cannot reorder.
 - *Play now* — same as a click. *Copy Spotify link*.
