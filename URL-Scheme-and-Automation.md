@@ -86,9 +86,9 @@ sketchybar --set battery click_script="open 'kajo://tab/power'"
 sketchybar --set volume  click_script="open 'kajo://tab/sound'"
 ```
 
-### Now playing in SketchyBar (spotifyd source)
+### Now playing in SketchyBar (Soloist source)
 
-With `"musicSource": "spotifyd"` the state file `~/.config/kajo/spotifyd-state.json` is the shared source: spotifyd's hook writes the player events into it, and Kajo adds `ARTIST` + `ARTIST_TRACK_ID` once its Web API lookup finds the artist (spotifyd exports none). Both then fire the custom SketchyBar event `spotifyd_change` (Kajo only when `/opt/homebrew/bin/sketchybar` exists). Subscribe an item to it and read the file:
+With `"musicSource": "spotifyd"` (Spotify Soloist since v0.48.0) the state file `~/.config/kajo/spotifyd-state.json` is the shared source: the bridge (`tools/soloist-bridge.py`) writes each playback state into it, including `ARTIST`, `ALBUM` and `ARTIST_TRACK_ID`, and Kajo writes `ARTIST` + `ARTIST_TRACK_ID` again once its Web API lookup finds the artist. Both then fire the custom SketchyBar event `spotifyd_change` (Kajo only when `/opt/homebrew/bin/sketchybar` exists). The event and file names are unchanged from the spotifyd days. Subscribe an item to it and read the file:
 
 ```sh
 sketchybar --add event spotifyd_change
@@ -96,4 +96,4 @@ sketchybar --subscribe music spotifyd_change
 sketchybar --set music click_script="open 'kajo://tab/music'"
 ```
 
-In the item's script, show `ARTIST` only when `ARTIST_TRACK_ID` equals `TRACK_ID` (otherwise it belongs to the previous track), and use `_playing` for the play state. The example hook is `config-examples/spotifyd-onevent.sh`.
+In the item's script, show `ARTIST` only when `ARTIST_TRACK_ID` equals `TRACK_ID` (otherwise it belongs to the previous track), and use `_playing` for the play state. The bridge is `tools/soloist-bridge.py` in the repo.
