@@ -39,7 +39,7 @@ No panel is shown for these — they act on the clipboard directly:
 | `kajo://terminal/send?text=…` | Type `text` into the running program (URL-encoded). Add `&enter=1` to press Return, `&show=1` to also bring the window up. Headless otherwise — e.g. a Raycast script that feeds a prompt to Claude Code. |
 | `kajo://terminal/paste` | Same, with the clipboard's text (`?enter=1&show=1` accepted). |
 | `kajo://clip/prev` | Puts the **previous** clipboard item back on the pasteboard and floats it to the top — press again to ping-pong between your two latest copies. |
-| `kajo://clip/clean` | **URL cleaner:** strips tracking parameters from the URL on the clipboard and writes the clean version back (it also lands in history as a new item). Shows a transient HUD: *URL cleaned* / *already clean* / *not a URL*. |
+| `kajo://clip/clean` | **URL cleaner:** strips tracking parameters from the URL on the clipboard and writes the clean version back (it also lands in history as a new item). Shows a transient HUD: *URL cleaned* / *already clean*. When the clipboard is not a URL it runs the **command cleaner** (v0.49.0, see [[Tabs]] → Clipboard): HUD *command cleaned* / *joined to one line* / *back to multi-line*. |
 
 ### What the URL cleaner strips
 
@@ -76,7 +76,7 @@ Setup: Raycast → Settings → Extensions → **Script Commands → Add Directo
 # → https://example.com/
 ```
 
-Prints the cleaned URL (or the input unchanged if it isn't an http(s) URL) and exits — handy for scripting and for testing blocklist changes.
+`--clean-cmd "<text>"` does the same for one press of the command cleaner. Prints the cleaned URL (or the input unchanged if it isn't an http(s) URL) and exits — handy for scripting and for testing blocklist changes.
 
 ## sketchybar example
 
