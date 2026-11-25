@@ -81,6 +81,8 @@ Current Wi-Fi details, a **Wi-Fi network scanner** (CoreWLAN; needs Location per
 
 **VPN switch** (v0.45.0) on the same row routes *this Mac* through the travel router's own VPN client (per-client VPN policy on GL.iNet firmware 4.x). It runs `beryl_vpn.py status|on|off` from the directory of `berylScript` — a tiny CLI that logs into the router's JSON-RPC and adds/removes the Mac's address in the WireGuard tunnel's client list, printing one JSON line (`vpn`, `peer`, `tunnel`). The switch is greyed out unless you're on the router's Wi-Fi; while on, the caption reads *connected · <peer>*; a failing script shows a red `vpn: …` caption until the next refresh. Toggling the policy never drops the Wi-Fi link.
 
+**Exit menu** (v0.49.2): the globe next to the switch moves the tunnel's exit. *Nearest server* runs `beryl_vpn.py nearest`, *Finland* runs `beryl_vpn.py nearest fi`; the script is expected to switch the router's VPN servers, print the same JSON line and exit non-zero with one line on stderr when it fails. It takes 10–60 s (caption *vpn: working…*) and briefly drops the connection of every device behind the router.
+
 The Priority section also shows **"Active now: <service>"** — the interface *actually* carrying the default route (via `route -n get default`, mapped to its hardware-port name). It's ✓ green when the live primary matches the Wi-Fi first/last preference, ⚠️ yellow when it doesn't (what you wished ≠ what you're getting — e.g. Wi-Fi-first set but a Thunderbolt Ethernet dock is really primary).
 
 Pinned to the bottom of the tab is a **speed test** with a Built-in ⇄ Ookla engine toggle (choice persists):
