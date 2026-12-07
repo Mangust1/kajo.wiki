@@ -118,6 +118,8 @@ The monitor polls `NSPasteboard.changeCount` every 0.5 s for the whole app lifet
 ### 💱 Currency (`currency`)
 A small multi-currency converter — **EUR / GBP / THB / MYR** by default. Type a number in any field and the others convert live.
 
+Amounts can be typed or pasted in any common notation (v0.49.3): `3.632.727,00`, `3,632,727.00`, `3 632 727,00`, `250.000`, `1,5`.
+
 - **Rates** come from [ExchangeRate-API](https://www.exchangerate-api.com)'s free open endpoint (`open.er-api.com`, **no API key**, updated daily, ~160 currencies incl. VND which the ECB set lacks), EUR-based, fetched once per open and cached 6 h. A ↻ button forces a refresh; a footer line shows the rate date so you can see staleness.
 - **Conversion is local** — one source-of-truth amount in EUR; editing a field back-solves it, the others re-render. The network is only touched to (re)load the rate table.
 - **Add/remove currencies** in the [[Configuration|Settings window]] (Currency tab — a `code` + `flag` per row) or by editing `currency.json` directly; the list drives the API request, rate table, rows, and Tab/Shift-Tab order. **EUR is the base and always shown first** regardless of order. Codes must be ISO codes ExchangeRate-API serves (no crypto); a missing one shows *No rate for …* in the footer. With no config file it falls back to the EUR/GBP/THB/MYR defaults baked into `Sources/Currency.swift`.
@@ -137,6 +139,7 @@ A no-frills **work-hour tracker** — a stopwatch with a text label that saves e
   - **Kajo never deletes or edits rows it didn't create.** If an uploaded bucket disappears from the log (you re-assigned the nest to another phase, moved it to another day, or deleted it), the day header shows a **⚠**: hover for which row(s) still carry the old hours, fix them in Severa yourself, then pick **Forget** from the ⚠ menu to clear the marker.
 - **Copy month for Severa** (📄 in the month bar) puts a chronological plain-text list on the clipboard — **one line per task per day**, `d.M.  task — N.NN h` (same-day repeats summed), plus a total — ready to paste (the manual fallback when you'd rather not use the direct upload).
 - **Open in a window** (🗔) pops the month's log into a **floating always-on-top** `NSWindow` (closes the drop-down panel) so you can park it beside the browser while filling the timesheet; it shows the same **one-line-per-task-per-day** breakdown with a copy button on the **left** for less mouse travel. Since v0.46.0 the window has its own **project filter** (All projects / No project / each project A–Z — Severa projects are per customer, so this is the "everything I did for X" view), a **Month | All** scope toggle (All disables the month arrows and reads *All time*) and a **sort** menu: Newest (default, day groups), Oldest, Longest (flat, biggest task first, date on each row) and Task A–Z (flat). The total and the copy button follow what's shown; the panel tab, island ear and Severa upload stay month-based and unfiltered.
+- **TL;DR** (v0.50.0, in the window) — sorts what the window shows into themes with the local model (`summaryModel` in `ai.json`) and adds a table plus a one-line summary to the end of Scratch. The model only groups the tasks and writes the texts; Kajo adds up the hours, so the rows sum to the total. Task texts go to the oMLX server from `ai.json` (the Mac itself by default).
 
 Launch it with a hotkey via the Raycast script (`raycast-scripts/kajo-hours.sh`, `open kajo://tab/hours`) — see [[URL Scheme and Automation]].
 
@@ -164,7 +167,7 @@ Health dashboard for a home server: expects a small JSON health endpoint (CPU, t
 ### 🔒 VPN (`vpn`)
 Shows active VPN connections — **Twingate, NordVPN** — via `utun` interfaces + running processes, plus two **controllable** rows with a real on/off switch:
 
-- **Tailscale** — via `tailscale up --accept-dns=false` / `down`.
+- **Tailscale** — on = `tailscale set --accept-dns=false`, then `tailscale up`; off = `down`. Kajo uses the Tailscale **app** CLI (`/Applications/Tailscale.app/Contents/MacOS/Tailscale`) when present, else the Homebrew one. Tailscale and OpenVPN are exclusive (v0.50): turning one on turns the other off first, since a full tunnel swallows the other's control traffic. Since v0.50.5 the DNS setting is applied with `set`: `up --accept-dns=false` is refused by Tailscale as soon as another non-default setting exists (accept-routes, for example), and the switch did nothing.
 - **OpenVPN · <profile>** — via the [`vpn` CLI](https://github.com/Mangust1/vpn-cli): openvpn (Homebrew 2.7) runs as a root LaunchDaemon in `--management-hold`, and the CLI talks to its unix management socket, so Kajo never needs sudo. Flipping the switch on = `vpn connect <profile>`: for SAML/WEB_AUTH profiles (OpenVPN Access Server SSO) the login page opens in your browser and the row shows a spinner until the server reports CONNECTED. Off = `vpn down` (SIGTERM; launchd restarts the daemon back into hold). One-time setup per profile: drop the `.ovpn` into `~/.config/vpn/`, run `vpn install <profile>` (asks for sudo once), pick it in `vpn.json`.
 
 Tailscale is detected via its CLI so its 100.64/10 address doesn't confuse the Twingate heuristic.

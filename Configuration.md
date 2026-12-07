@@ -18,7 +18,7 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 | `config.json` | Which tabs are enabled + the menu-bar icon |
 | `calendar.json` | World-clock cities + home timezone |
 | `clipboard.json` | History cap, secret TTL, image size cap, Neovim integration |
-| `ai.json` | Local LLM server URL |
+| `ai.json` | Local LLM server URL, TL;DR model |
 | `currency.json` | Currencies in the converter (code + flag emoji) |
 | `unifi.json` | UniFi controller endpoint + credentials *(secret)* |
 | `ha.json` | Home Assistant URL + token + entity list *(secret)* |
@@ -90,8 +90,10 @@ History itself is stored at `~/.config/kajo/clipboard/` (`index.json` + `files/`
 ## ai.json — local LLM server
 
 ```json
-{ "omlxURL": "http://127.0.0.1:8000" }
+{ "omlxURL": "http://127.0.0.1:8000", "summaryModel": "gemma-4-26b-a4b-it-4bit" }
 ```
+
+`summaryModel` is the model that writes the Hours window's TL;DR.
 
 ## currency.json — converter currencies
 
