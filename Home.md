@@ -44,3 +44,7 @@ open "kajo://tab/calendar"      # summon it
 ```
 
 See [[Installation]] for signing options (the default `SIGN_ID` cert exists only in the author's keychain) and ways to wire up a hotkey.
+
+## Releases
+
+`make dmg` builds a Developer ID signed DMG (Kajo and Kajo Viewer, hardened runtime) in `dist/`, and `make notarize` has Apple notarise and staple it. Both need an Apple Developer Program membership; see "Building a release" in the README. Building from source with `make install` works without one.
