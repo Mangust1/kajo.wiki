@@ -1,5 +1,11 @@
 # Installation
 
+## From a release (the easy way)
+
+Download the latest `Kajo-<version>.dmg` from the [releases page](https://github.com/Mangust1/kajo/releases/latest), open it and drag `Kajo.app` and `Kajo Viewer.app` to Applications. Requires macOS 14 or newer on Apple silicon. The DMG is signed with a Developer ID and notarised. Continue at [A way to open it](#a-way-to-open-it) and [First-run permissions](#first-run-permissions).
+
+The rest of this page, up to "A way to open it", is for building from source.
+
 ## Prerequisites
 
 - **macOS 14+**
@@ -72,7 +78,3 @@ macOS prompts as you open tabs — approve what you use:
 | Automation → Spotify | Now Playing tab |
 
 The Network tab's silent **Wi-Fi priority toggle** additionally needs a sudoers rule granting `NOPASSWD` for `networksetup -ordernetworkservices` only (e.g. `/etc/sudoers.d/kajo-networksetup`, mode 0440). Skip it if you don't want that.
-
-## Install with Claude Code
-
-The repo's `README.md` carries a copy-paste onboarding prompt that walks [Claude Code](https://claude.com/claude-code) through all of the above on your Mac — signing, launch trigger, personalizing cities, and configuring only the tabs you actually run.

@@ -37,6 +37,8 @@
 
 ## Quickstart
 
+Download the DMG from the [releases page](https://github.com/Mangust1/kajo/releases/latest) and drag Kajo to Applications, or build from source:
+
 ```sh
 git clone https://github.com/Mangust1/kajo && cd kajo
 make install                    # build + sign + copy to /Applications + register kajo://
