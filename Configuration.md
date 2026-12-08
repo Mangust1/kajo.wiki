@@ -45,6 +45,7 @@ You don't have to hand-edit JSON. Kajo has a **built-in Settings window** — op
 - `enabledModules` — which tabs show in the rail. Names match `kajo://tab/<name>`. **Omit the file → all modules enabled.**
 - `menuBarIcon` — `false` hides the built-in NSStatusItem (e.g. if you summon Kajo purely via sketchybar/hotkeys).
 - `islandEars` — `false` hides the live widgets on the collapsed island (Claude state, Hours, now playing). Default `true`. Also in Settings → General.
+- `updateCheck` — `false` stops the daily new-version check. Default `true`: Kajo asks GitHub once a day for the latest release and, when it is newer than the running app, shows a row at the bottom of the panel with a link to the release page (× skips that version). Read at launch. Also in Settings → General, which shows the running version too.
 - `musicSource` — `"spotify"` (default: Spotify.app via AppleScript) or `"spotifyd"` (a headless Spotify Soloist Connect player, now playing from `spotifyd-state.json`, controls via the Spotify Web API). Since v0.48.0 the player behind this value is Soloist, not spotifyd; the value and the state file name are kept for compatibility. See [[Tabs]] → Now Playing.
 - `spotifyClientID` — client ID of your own Spotify developer app (redirect URI `http://127.0.0.1:8899/callback`; PKCE, no secret). Empty = the tab asks for it. Soloist source only.
 - `spotifyDevice` — the Connect device name play transfers to; must match the name Soloist runs under (`-n` in the wrapper script). Default `"MacBook"`.

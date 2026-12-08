@@ -48,3 +48,5 @@ See [[Installation]] for signing options (the default `SIGN_ID` cert exists only
 ## Releases
 
 `make dmg` builds a Developer ID signed DMG (Kajo and Kajo Viewer, hardened runtime) in `dist/`, and `make notarize` has Apple notarise and staple it. Both need an Apple Developer Program membership; see "Building a release" in the README. Building from source with `make install` works without one.
+
+Releases are on the [releases page](https://github.com/Mangust1/kajo/releases). Since v0.51 Kajo checks it once a day and shows a row in the panel when a newer version is out; updating means downloading the DMG and dragging Kajo over the old copy. Settings in `~/.config/kajo/` are kept.
