@@ -191,7 +191,7 @@ Notes: tokens are cached ~55 min (Severa tokens live 1 h); a 401 drops the cache
 
 ## Not config files, but related
 
-- **World cities fallback** — without `calendar.json`, built-in defaults apply.
+- **World cities** — nothing is built in (since v0.51.1). Without `cities` in `calendar.json` the Calendar tab shows a hint with a link to Settings; without `homeTimezone` the Mac's own timezone is home.
 - **Memes library** — stored at `~/.config/kajo/memes/` (`index.json` + `files/` + `trash/`); images are added from the clipboard inside the tab, not by dropping files.
 - **Hours log** — the work-hour entries are stored at `~/.config/kajo/hours.json` (a JSON array of `{task, start, end}`, plus optional `projectGuid/projectName/phaseGuid/phaseName/workTypeGuid/workTypeName` when tagged with a Severa phase). No config file; the tab creates and manages it. Which day×phase buckets have been uploaded to Severa is tracked separately in `UserDefaults` (key `hours.uploads.v1`).
 - **Wi-Fi priority toggle** — needs a sudoers rule, not a JSON file; see [[Installation]].
